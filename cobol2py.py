@@ -5488,7 +5488,89 @@ def translate_java_nodes(
     out: list[str] = []
     pad = "    " * indent
     for node in nodes:
-        if node.kind == "stmt":
+        if node.kind == "divide":
+            header = re.fullmatch(
+                r"DIVIDE\s+(.+?)\s+INTO\s+(.+?)(?:\s+END-DIVIDE)?",
+                node.text,
+                re.IGNORECASE,
+            )
+            giving = re.fullmatch(
+                rf"(.+?)\s+GIVING\s+({ARITHMETIC_DATA_REF_PATTERN})"
+                rf"(?:\s+REMAINDER\s+({ARITHMETIC_DATA_REF_PATTERN}))?(\s+ROUNDED)?",
+                header.group(2) if header else "",
+                re.IGNORECASE,
+            )
+            if header is None or giving is None:
+                out.append(pad + "// DIVIDE ON SIZE ERROR no traducido: " + node.text)
+                continue
+            divisor, _receiving_text = header.groups()
+            dividend, target, remainder, rounded = giving.groups()
+            suffix = str(node.line)
+            dividend_name = f"_cobolDivideDividend{suffix}"
+            divisor_name = f"_cobolDivideDivisor{suffix}"
+            raw_name = f"_cobolDivideRaw{suffix}"
+            quotient_name = f"_cobolDivideQuotient{suffix}"
+            remainder_name = f"_cobolDivideRemainder{suffix}"
+            error_name = f"_cobolDivideSizeError{suffix}"
+            out.append(pad + f"double {dividend_name} = {translate_java_literal(dividend, variables)};")
+            out.append(pad + f"double {divisor_name} = {translate_java_literal(divisor, variables)};")
+            out.append(pad + f"boolean {error_name} = ({divisor_name} == 0.0);")
+            out.append(pad + f"double {raw_name} = 0.0;")
+            out.append(pad + f"double {quotient_name} = 0.0;")
+            if remainder:
+                out.append(pad + f"double {remainder_name} = 0.0;")
+            out.append(pad + f"if (!{error_name}) {{")
+            out.append("    " * (indent + 1) + f"{raw_name} = {dividend_name} / {divisor_name};")
+            quotient_value = (
+                f"Math.copySign(Math.floor(Math.abs({raw_name}) + 0.5), {raw_name})"
+                if rounded else f"(long) {raw_name}"
+            )
+            out.append("    " * (indent + 1) + f"{quotient_name} = {quotient_value};")
+            if remainder:
+                out.append("    " * (indent + 1) + f"{remainder_name} = {dividend_name} - ((long) {raw_name}) * {divisor_name};")
+            overflow_terms = []
+            for receiving_name, value_name in ((target, quotient_name), (remainder, remainder_name)):
+                if not receiving_name:
+                    continue
+                base_match = re.match(r"([A-Za-z0-9_-]+)", receiving_name.strip())
+                variable = variables.get(base_match.group(1).upper()) if base_match else None
+                if variable is None or not variable.pic:
+                    continue
+                pic = variable.pic.upper()
+                if "9" not in pic or "P" in pic:
+                    continue
+                digits = pic_digit_count(pic)
+                scale = pic_digit_count(pic.split("V", 1)[1]) if "V" in pic else 0
+                if digits:
+                    maximum = (10 ** digits - 1) / (10 ** scale)
+                    overflow_terms.append(f"Math.abs({value_name}) > {maximum:.12g}")
+            overflow_condition = " || ".join(overflow_terms) if overflow_terms else "false"
+            out.append("    " * (indent + 1) + f"if ({overflow_condition}) {{")
+            out.append("    " * (indent + 2) + f"{error_name} = true;")
+            out.append("    " * (indent + 1) + "} else {")
+            target_match = re.match(r"([A-Za-z0-9_-]+)", target.strip())
+            target_var = variables.get(target_match.group(1).upper()) if target_match else None
+            target_value = quotient_name if target_var and target_var.pic and "V" in target_var.pic.upper() else f"(int) {quotient_name}"
+            out.append("    " * (indent + 2) + java_assignment_statement(target, "=", target_value, variables))
+            if remainder:
+                remainder_match = re.match(r"([A-Za-z0-9_-]+)", remainder.strip())
+                remainder_var = variables.get(remainder_match.group(1).upper()) if remainder_match else None
+                remainder_value = remainder_name if remainder_var and remainder_var.pic and "V" in remainder_var.pic.upper() else f"(int) {remainder_name}"
+                out.append("    " * (indent + 2) + java_assignment_statement(remainder, "=", remainder_value, variables))
+            out.append("    " * (indent + 1) + "}")
+            out.append(pad + "}")
+            if node.then_branch:
+                out.append(pad + f"if ({error_name}) {{")
+                body = translate_java_nodes(node.then_branch, paragraphs, variables, indent + 1)
+                out.extend(body if any(line.strip() and not line.strip().startswith("//") for line in body) else body + ["    " * (indent + 1) + ";"])
+                out.append(pad + "}")
+            if node.else_branch:
+                out.append(pad + f"if (!{error_name}) {{")
+                body = translate_java_nodes(node.else_branch, paragraphs, variables, indent + 1)
+                out.extend(body if any(line.strip() and not line.strip().startswith("//") for line in body) else body + ["    " * (indent + 1) + ";"])
+                out.append(pad + "}")
+
+        elif node.kind == "stmt":
             out.extend(pad + line for line in translate_java_statement(node.text, paragraphs, variables))
         elif node.kind == "if":
             match = RE_IF_OPEN.match(node.text)
