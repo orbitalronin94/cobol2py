@@ -17,9 +17,9 @@ class FailureTournamentManifestTests(unittest.TestCase):
         self.assertEqual((experimental["score"], experimental["source_run"]), (258, 42266714599))
         self.assertEqual(experimental["kind"], "experimental_only_not_main")
         latest = MANIFEST["latest_main_remeasurement"]
-        self.assertEqual((latest["score"], latest["denominator"], latest["source_run"]), (263, 500, 46061895588))
-        self.assertEqual(latest["current_main_sha"], "2dcf47bf3376289aca011ea98b84aa4b52c3956c")
-        self.assertEqual(latest["percent"], 52.6)
+        self.assertEqual((latest["score"], latest["denominator"], latest["source_run"]), (266, 500, 46179199808))
+        self.assertEqual(latest["current_main_sha"], "f3bcea96c6eaee446453b0f463839e75ea412d72")
+        self.assertEqual(latest["percent"], 53.2)
         self.assertTrue(latest["archive_md5_verified"])
         self.assertEqual(latest["reference_fingerprint_coverage"]["complete_cases"], 500)
 
@@ -59,12 +59,14 @@ class FailureTournamentManifestTests(unittest.TestCase):
         self.assertEqual(recheck["source_hash_matches"], 500)
         self.assertEqual(recheck["oracle_drift_count"], 9)
 
-    def test_current_main_remeasurement_after_ci_merge_is_pending(self):
+    def test_current_main_remeasurement_after_ci_merge_is_verified(self):
         pending = MANIFEST["pending_main_remeasurement"]
         self.assertEqual(pending["target_sha"], "f3bcea96c6eaee446453b0f463839e75ea412d72")
         self.assertEqual(pending["run"], 46140063118)
-        self.assertEqual(pending["status"], "in_progress")
-        self.assertFalse(MANIFEST["latest_main_verified_exact_sha"])
+        self.assertEqual(pending["status"], "completed")
+        self.assertEqual(pending["score"], 267)
+        self.assertEqual(MANIFEST["latest_main_remeasurement"]["source_run"], 46179199808)
+        self.assertTrue(MANIFEST["latest_main_verified_exact_sha"])
 
     def test_all_thirty_seed_refs_exist_but_are_not_ready(self):
         audit = MANIFEST["latest_30_seed_audit"]
@@ -99,12 +101,12 @@ class FailureTournamentManifestTests(unittest.TestCase):
         self.assertEqual(winner["regressions"], 0)
         self.assertEqual(winner["suite"], "success")
 
-    def test_current_baseline_is_explicitly_last_verified_before_new_main_run(self):
+    def test_current_baseline_is_the_latest_exact_measurement_of_main(self):
         current = MANIFEST["current_baseline"]
-        self.assertEqual((current["score"], current["source_run"]), (263, 46061895588))
-        self.assertEqual(current["pending_current_main_sha"], "f3bcea96c6eaee446453b0f463839e75ea412d72")
-        self.assertEqual(current["pending_run"], 46140063118)
-        self.assertEqual(current["pending_status"], "in_progress")
+        self.assertEqual((current["score"], current["source_run"]), (266, 46179199808))
+        self.assertEqual(current["current_main_sha"], "f3bcea96c6eaee446453b0f463839e75ea412d72")
+        self.assertEqual(current["reference_fingerprint_coverage"]["complete_cases"], 500)
+        self.assertEqual(current["status_flip_case_ids"], ["exec84-2-03eae98697"])
 
     def test_pr408_ci_merge_did_not_change_translator(self):
         merged = MANIFEST["latest_duplicate_shard_suppression_merge"]
