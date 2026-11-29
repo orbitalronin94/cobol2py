@@ -218,15 +218,15 @@
     }
   ],
   "latest_main_remeasurement": {
-    "score": 262,
+    "score": 266,
     "denominator": 500,
-    "percent": 52.4,
-    "source_run": 45891121727,
-    "source_sha": "cb1691258bde56901e0e4e3f124e8f79e96016d4",
-    "baseline_sha": "cb1691258bde56901e0e4e3f124e8f79e96016d4",
-    "current_main_sha": "cb1691258bde56901e0e4e3f124e8f79e96016d4",
+    "percent": 53.2,
+    "source_run": 46179199808,
+    "source_sha": "f3bcea96c6eaee446453b0f463839e75ea412d72",
+    "baseline_sha": "f3bcea96c6eaee446453b0f463839e75ea412d72",
+    "current_main_sha": "f3bcea96c6eaee446453b0f463839e75ea412d72",
     "base_ref": "main",
-    "kind": "current_main_verified",
+    "kind": "current_main_verified_exact_after_INSPECT_promotion",
     "corpus": "X-COBOL v2",
     "dataset": "X-COBOL v2",
     "dataset_url": "https://zenodo.org/records/14269462",
@@ -236,25 +236,37 @@
     "archive_md5_verified": true,
     "sample_complete": true,
     "unique_case_ids": 500,
+    "unique_source_hashes": 500,
     "comparison": "exact stdout bytes and process return code against GnuCOBOL",
-    "translator_blob_sha": "4a7562627d161580470f1b0522cda0b094f635b0",
     "reference_fingerprint_coverage": {
       "complete_cases": 500,
       "missing_cases": 0,
       "missing_case_ids": []
     },
-    "shards": [
-      {
-        "skip": 500,
-        "target": 500,
-        "tested": 500,
-        "passed": 262,
-        "failed": 238
-      }
+    "artifact_id": 15277204986,
+    "artifact_name": "pr-tournament-baseline-46179199808",
+    "workflow_run_conclusion": "success",
+    "baseline_job_conclusion": "success",
+    "previous_same_sha_run": 46140063118,
+    "previous_same_sha_score": 267,
+    "previous_same_sha_percent": 53.4,
+    "same_500_case_ids": true,
+    "same_500_source_hashes": true,
+    "source_hash_mismatches": 0,
+    "status_flip_case_ids": [
+      "exec84-2-03eae98697"
     ],
-    "note": "Run 45891121727 completed on exact main SHA cb1691258bde56901e0e4e3f124e8f79e96016d4. Artifact pr-tournament-baseline-45891121727 contains 500 unique IDs, 500 complete GnuCOBOL stdout SHA-256/length/return-code fingerprints, X-COBOL v2 MD5 cbd974caed72b0836777dc2305928ed3 verified, skip=500 and target=500; 262 passed and 238 failed.",
-    "main_sha_at_audit": "cb1691258bde56901e0e4e3f124e8f79e96016d4",
-    "main_head_at_audit": "cb1691258bde56901e0e4e3f124e8f79e96016d4"
+    "oracle_drift_count": 7,
+    "oracle_drift_case_ids": [
+      "cob-simpleinventory-6af451140a",
+      "collatz-6e335e6eda",
+      "date1-f31ce2734d",
+      "intrdate-0517c3d81c",
+      "pullydis-9e45af6c84",
+      "randombingo-e50339cc12",
+      "randomnumbers-d8fc7ee85b"
+    ],
+    "note": "Run 46179199808 terminó sobre el SHA exacto f3bcea96c6eaee446453b0f463839e75ea412d72: 266/500 (53,2%). Artefacto descargado e inspeccionado: 500 filas, 500 IDs únicos, 500 hashes de fuente, 500 fingerprints GnuCOBOL completos, X-COBOL v2 MD5 cbd974caed72b0836777dc2305928ed3 verificado, skip=500 y target=500. La repetición anterior del mismo SHA, run 46140063118, obtuvo 267/500; las 500 IDs y hashes coinciden. El único cambio de estado fue exec84-2-03eae98697, que pasó en 461400 y agotó el timeout de traducción en 461791. Siete fingerprints stdout frescas de GnuCOBOL variaron; se registran como deriva diagnóstica, no como cambios de fuente ni mejoras."
   },
   "last_tournament_attempt": {
     "run": 42272058313,
@@ -281,18 +293,16 @@
   "readiness": {
     "status": "blocked",
     "reasons": [
-      "Último baseline exacto completado: run 45891121727 sobre SHA cb1691258bde56901e0e4e3f124e8f79e96016d4, 262/500 (52,4%), X-COBOL v2 MD5 cbd974caed72b0836777dc2305928ed3, skip=500, target=500, 500 IDs y 500 fingerprints GnuCOBOL completos. El récord histórico main 257/500 en run 42268813592 permanece separado; 258/500 en run 42266714599 sigue siendo experimental.",
-      "Main avanzó a 5513b8d005dc4f24bc496f9690607b2e94d9dd6e al fusionar PR #408 (solo workflows/tests, sin cambio del traductor). El run automático 45991488629 está re-midiendo ese SHA; aún no hay puntuación exacta de ese nuevo SHA.",
-      "PR #407, paired run 45812887898: baseline congelado 263/500, candidata 267/500, +4 y 0 regresiones sobre 500/500 IDs y source hashes. Re-score de la misma salida contra el baseline exacto posterior 45891121727: main 262/500, candidata 266/500, +4 y 0 regresiones. Ganancias: exec84-2-03eae98697, nc122a-0a3c88dcdf, nc122a-531a96359c, nc2214-2-fdbb829806. Nueve derivas del oráculo ocurrieron en otros IDs; las cuatro ganancias tienen fingerprint estable.",
-      "La suite completa del job de PR #407 pasó. La candidata reduce el tiempo agregado de traducción reportado de 427,46 s a 300,08 s (29,8%). No se fusiona todavía: hay que repetir la evaluación en el SHA main posterior a #408 y comprobar los checks requeridos.",
-      "Auditoría exacta de las 30 semillas contra 5513b8d005dc4f24bc496f9690607b2e94d9dd6e: 30/30 ramas existen, 30 heads distintos, 30/30 divergidas y 0 ahead-only. Semillas 1–10 tienen código/tests pero están obsoletas; 11–15 no contienen cambios de traductor ni tests; 16–30 mezclan código/tests con workflows, benchmarks o documentación.",
-      "PR #349 está fusionada, pero añadió el arnés de ejecución, no las 30 implementaciones. El workflow de 30 semillas sigue manual mediante workflow_dispatch, readiness bloqueada, y no se ha iniciado. La integración GitHub disponible no expone una acción de dispatch.",
-      "La cohorte histórica de 16 candidatos no se repite: sus artefactos ya cubren UNSTRING TALLYING, WRITE FROM, READ tras EOF, OPEN, INSPECT, reference modification y STRING ZEROES.",
-      "PR #408 se fusionó como 5513b8d005dc4f24bc496f9690607b2e94d9dd6e. Añade re-medición de main en push tras cambios del traductor y evita shards duplicados para PRs del traductor.",
-      "Siguiente hipótesis después de resolver #407: DIVIDE con nombres de datos que empiezan por dígitos y las ramas ON SIZE ERROR / NOT ON SIZE ERROR, reproduceres nc203a-dc7f80e633 y nc172a-3a5109e496."
+      "Baseline exacto vigente: run 46179199808, SHA f3bcea96c6eaee446453b0f463839e75ea412d72, 266/500 (53,2%). X-COBOL v2 MD5 cbd974caed72b0836777dc2305928ed3, skip=500, target=500, 500 IDs, 500 source hashes y 500 fingerprints GnuCOBOL completos.",
+      "La primera re-medición del mismo SHA, run 46140063118, obtuvo 267/500. La repetición 46179199808 obtuvo 266/500 con los mismos 500 IDs y hashes. Solo exec84-2-03eae98697 cambió de pass a timeout de traducción alrededor del límite de 20 s; siete fingerprints frescas de GnuCOBOL variaron entre ejecuciones. El baseline vigente es el último run completo 46179199808; no se mezclan referencias entre runs.",
+      "PR #407 INSPECT está fusionada como f3bcea96. Su gate oficial contra el oráculo congelado fue 263/500 → 266/500, +3 y 0 regresiones. Ganancias: nc122a-0a3c88dcdf, nc122a-531a96359c y nc2214-2-fdbb829806. La suite completa pasó.",
+      "Auditoría exacta de las 30 semillas contra f3bcea96: 30/30 refs existentes, 30 heads distintos, 30 divergidas y 0 ahead-only. Semillas 1–10 tienen cambios de traductor/tests pero están obsoletas; 11–15 no contienen cambios de traductor/tests; 16–30 mezclan código/tests con workflows, benchmarks o documentación.",
+      "La PR #349 añadió el arnés manual workflow_dispatch, no las 30 implementaciones. El workflow congela baseline y exige ramas únicas ahead-only, cambios aislados, suite y holdout 500/500; readiness sigue bloqueada y no se ha iniciado.",
+      "La cohorte histórica de 16 no se repite: sus artefactos ya cubren UNSTRING TALLYING IN, WRITE FROM, READ tras EOF, OPEN, INSPECT, reference modification y STRING ZEROES. El schedule 46179199808 fue baseline-only; la cola curada estaba vacía.",
+      "Siguiente hipótesis: DIVIDE con receptores/datos cuyo nombre empieza por dígitos y cláusulas ON SIZE ERROR / NOT ON SIZE ERROR. En el baseline actual nc203a-dc7f80e633 y nc172a-3a5109e496 fallan al compilar Python generado (`100 = ...` y `100.50 = ...`). DATA_REF_PATTERN empieza por letra aunque normalize_identifier ya admite nombres COBOL numéricos. La candidata deberá añadir parser local de referencias aritméticas y bloques SIZE ERROR, con reproduceres de división por cero y overflow."
     ],
-    "audit_date": "2026-11-27",
-    "audit_main_sha": "5513b8d005dc4f24bc496f9690607b2e94d9dd6e",
+    "audit_date": "2026-11-29",
+    "audit_main_sha": "f3bcea96c6eaee446453b0f463839e75ea412d72",
     "candidate_branch_refs": 30,
     "candidate_branches_diverged": 30,
     "candidate_branches_ahead": [],
@@ -326,8 +336,8 @@
       30
     ],
     "candidate_branch_audit": {
-      "compared_against_main": "5513b8d005dc4f24bc496f9690607b2e94d9dd6e",
-      "current_main_sha": "5513b8d005dc4f24bc496f9690607b2e94d9dd6e",
+      "compared_against_main": "f3bcea96c6eaee446453b0f463839e75ea412d72",
+      "current_main_sha": "f3bcea96c6eaee446453b0f463839e75ea412d72",
       "total_manifest_branches": 30,
       "existing_branches": 30,
       "missing_branches": [],
@@ -379,10 +389,11 @@
           "head_sha": "37abd23b987b974db0ae06354136bc1fd004f0d5",
           "status": "diverged",
           "ahead_by": 4,
-          "behind_by": 219,
+          "behind_by": 221,
           "translator_change": true,
           "regression_test_change": true,
-          "workflow_noise": false
+          "workflow_noise": false,
+          "unrelated_files": []
         },
         {
           "seed": 2,
@@ -391,10 +402,11 @@
           "head_sha": "4306becb6bde2247293f78f8a12fdf4ecedac3be",
           "status": "diverged",
           "ahead_by": 3,
-          "behind_by": 215,
+          "behind_by": 217,
           "translator_change": true,
           "regression_test_change": true,
-          "workflow_noise": false
+          "workflow_noise": false,
+          "unrelated_files": []
         },
         {
           "seed": 3,
@@ -403,10 +415,11 @@
           "head_sha": "cb71da7c3aadc6af893231831124d39505aee78a",
           "status": "diverged",
           "ahead_by": 3,
-          "behind_by": 215,
+          "behind_by": 217,
           "translator_change": true,
           "regression_test_change": true,
-          "workflow_noise": false
+          "workflow_noise": false,
+          "unrelated_files": []
         },
         {
           "seed": 4,
@@ -415,10 +428,11 @@
           "head_sha": "7d27fb7871fc9658bc268da00288512f45e0f22c",
           "status": "diverged",
           "ahead_by": 3,
-          "behind_by": 215,
+          "behind_by": 217,
           "translator_change": true,
           "regression_test_change": true,
-          "workflow_noise": false
+          "workflow_noise": false,
+          "unrelated_files": []
         },
         {
           "seed": 5,
@@ -427,10 +441,11 @@
           "head_sha": "1186269c3d815ef91513d8afee3936a2ee8908f7",
           "status": "diverged",
           "ahead_by": 3,
-          "behind_by": 219,
+          "behind_by": 221,
           "translator_change": true,
           "regression_test_change": true,
-          "workflow_noise": false
+          "workflow_noise": false,
+          "unrelated_files": []
         },
         {
           "seed": 6,
@@ -439,10 +454,11 @@
           "head_sha": "f884b1f2e33f341ea269e5d2a29aa88024b115c6",
           "status": "diverged",
           "ahead_by": 5,
-          "behind_by": 215,
+          "behind_by": 217,
           "translator_change": true,
           "regression_test_change": true,
-          "workflow_noise": false
+          "workflow_noise": false,
+          "unrelated_files": []
         },
         {
           "seed": 7,
@@ -451,10 +467,11 @@
           "head_sha": "4861fcdf522bfe7358a718badf91fa978745dc9d",
           "status": "diverged",
           "ahead_by": 3,
-          "behind_by": 215,
+          "behind_by": 217,
           "translator_change": true,
           "regression_test_change": true,
-          "workflow_noise": false
+          "workflow_noise": false,
+          "unrelated_files": []
         },
         {
           "seed": 8,
@@ -463,10 +480,11 @@
           "head_sha": "4444a957f2dd310a3d985faa2a4e4ea536da4c75",
           "status": "diverged",
           "ahead_by": 4,
-          "behind_by": 219,
+          "behind_by": 221,
           "translator_change": true,
           "regression_test_change": true,
-          "workflow_noise": false
+          "workflow_noise": false,
+          "unrelated_files": []
         },
         {
           "seed": 9,
@@ -475,10 +493,11 @@
           "head_sha": "fcca7c8cbff82f2445adb56a4347cdfb1e1009bc",
           "status": "diverged",
           "ahead_by": 4,
-          "behind_by": 215,
+          "behind_by": 217,
           "translator_change": true,
           "regression_test_change": true,
-          "workflow_noise": false
+          "workflow_noise": false,
+          "unrelated_files": []
         },
         {
           "seed": 10,
@@ -487,10 +506,11 @@
           "head_sha": "7aa52ae026349d076e4b04d0b160d658f95ac0e1",
           "status": "diverged",
           "ahead_by": 3,
-          "behind_by": 23,
+          "behind_by": 25,
           "translator_change": true,
           "regression_test_change": true,
-          "workflow_noise": false
+          "workflow_noise": false,
+          "unrelated_files": []
         },
         {
           "seed": 11,
@@ -499,10 +519,14 @@
           "head_sha": "4b5b5799c034c114478684638265a1eb22d4d8db",
           "status": "diverged",
           "ahead_by": 3,
-          "behind_by": 696,
+          "behind_by": 698,
           "translator_change": false,
           "regression_test_change": false,
-          "workflow_noise": true
+          "workflow_noise": true,
+          "unrelated_files": [
+            ".github/workflows/external-cobol-corpus.yml",
+            "docs/ci-validation-probe.md"
+          ]
         },
         {
           "seed": 12,
@@ -511,10 +535,14 @@
           "head_sha": "5c7009b07939f50a81cf9f84189ce050e350bb8a",
           "status": "diverged",
           "ahead_by": 2,
-          "behind_by": 608,
+          "behind_by": 610,
           "translator_change": false,
           "regression_test_change": false,
-          "workflow_noise": true
+          "workflow_noise": true,
+          "unrelated_files": [
+            ".github/workflows/external-cobol-corpus.yml",
+            "docs/ci-validation-probe.md"
+          ]
         },
         {
           "seed": 13,
@@ -523,10 +551,14 @@
           "head_sha": "fa840f19225e9ed5dec40de0fec8059bc9b96eb3",
           "status": "diverged",
           "ahead_by": 2,
-          "behind_by": 604,
+          "behind_by": 606,
           "translator_change": false,
           "regression_test_change": false,
-          "workflow_noise": true
+          "workflow_noise": true,
+          "unrelated_files": [
+            ".github/workflows/external-cobol-corpus.yml",
+            "docs/ci-validation-probe.md"
+          ]
         },
         {
           "seed": 14,
@@ -535,10 +567,14 @@
           "head_sha": "764f875aa9f0787a47f5edcaaed1e5c61a24f353",
           "status": "diverged",
           "ahead_by": 2,
-          "behind_by": 603,
+          "behind_by": 605,
           "translator_change": false,
           "regression_test_change": false,
-          "workflow_noise": true
+          "workflow_noise": true,
+          "unrelated_files": [
+            ".github/workflows/external-cobol-corpus.yml",
+            "docs/ci-validation-probe.md"
+          ]
         },
         {
           "seed": 15,
@@ -547,10 +583,14 @@
           "head_sha": "10fca4d93508285814c6fbfca349aec34a305b94",
           "status": "diverged",
           "ahead_by": 2,
-          "behind_by": 601,
+          "behind_by": 603,
           "translator_change": false,
           "regression_test_change": false,
-          "workflow_noise": true
+          "workflow_noise": true,
+          "unrelated_files": [
+            ".github/workflows/external-cobol-corpus.yml",
+            "docs/ci-validation-probe.md"
+          ]
         },
         {
           "seed": 16,
@@ -559,10 +599,13 @@
           "head_sha": "fb3e6416709d37f229071dcfd7e1e272858dfa0a",
           "status": "diverged",
           "ahead_by": 394,
-          "behind_by": 599,
+          "behind_by": 601,
           "translator_change": true,
           "regression_test_change": true,
-          "workflow_noise": true
+          "workflow_noise": true,
+          "unrelated_files": [
+            "workflow/benchmark/documentation files"
+          ]
         },
         {
           "seed": 17,
@@ -571,10 +614,13 @@
           "head_sha": "6515c1fbba6dc44981f6d3c2754c2e627df89dd2",
           "status": "diverged",
           "ahead_by": 66,
-          "behind_by": 549,
+          "behind_by": 551,
           "translator_change": true,
           "regression_test_change": true,
-          "workflow_noise": true
+          "workflow_noise": true,
+          "unrelated_files": [
+            "workflow/benchmark/documentation files"
+          ]
         },
         {
           "seed": 18,
@@ -583,10 +629,13 @@
           "head_sha": "61d5029cf5a04f1cba1bc85855c3ba4d74ca8695",
           "status": "diverged",
           "ahead_by": 58,
-          "behind_by": 549,
+          "behind_by": 551,
           "translator_change": true,
           "regression_test_change": true,
-          "workflow_noise": true
+          "workflow_noise": true,
+          "unrelated_files": [
+            "workflow/benchmark/documentation files"
+          ]
         },
         {
           "seed": 19,
@@ -595,10 +644,13 @@
           "head_sha": "21fcbbb1c4fb23d5529cb68140fe7a2aeffe1174",
           "status": "diverged",
           "ahead_by": 6,
-          "behind_by": 361,
+          "behind_by": 363,
           "translator_change": true,
           "regression_test_change": true,
-          "workflow_noise": true
+          "workflow_noise": true,
+          "unrelated_files": [
+            "workflow/benchmark/documentation files"
+          ]
         },
         {
           "seed": 20,
@@ -607,10 +659,13 @@
           "head_sha": "a4af64d5c645e60789477f68259f174b948a2795",
           "status": "diverged",
           "ahead_by": 15,
-          "behind_by": 336,
+          "behind_by": 338,
           "translator_change": true,
           "regression_test_change": true,
-          "workflow_noise": true
+          "workflow_noise": true,
+          "unrelated_files": [
+            "workflow/benchmark/documentation files"
+          ]
         },
         {
           "seed": 21,
@@ -619,10 +674,13 @@
           "head_sha": "8920282d5887afa03ddcc0030cda2f3ee02b7cbc",
           "status": "diverged",
           "ahead_by": 8,
-          "behind_by": 336,
+          "behind_by": 338,
           "translator_change": true,
           "regression_test_change": true,
-          "workflow_noise": true
+          "workflow_noise": true,
+          "unrelated_files": [
+            "workflow/benchmark/documentation files"
+          ]
         },
         {
           "seed": 22,
@@ -631,10 +689,13 @@
           "head_sha": "9af10c71c21857e3a8fed1a4a4e1cc1bd14b48b2",
           "status": "diverged",
           "ahead_by": 37,
-          "behind_by": 336,
+          "behind_by": 338,
           "translator_change": true,
           "regression_test_change": true,
-          "workflow_noise": true
+          "workflow_noise": true,
+          "unrelated_files": [
+            "workflow/benchmark/documentation files"
+          ]
         },
         {
           "seed": 23,
@@ -643,10 +704,13 @@
           "head_sha": "72c1167b1734cbde9a562bdb84ba03671d4085f0",
           "status": "diverged",
           "ahead_by": 25,
-          "behind_by": 268,
+          "behind_by": 270,
           "translator_change": true,
           "regression_test_change": true,
-          "workflow_noise": true
+          "workflow_noise": true,
+          "unrelated_files": [
+            "workflow/benchmark/documentation files"
+          ]
         },
         {
           "seed": 24,
@@ -655,10 +719,13 @@
           "head_sha": "7362107d657ef268d4f3200107ba4d692c40ad32",
           "status": "diverged",
           "ahead_by": 24,
-          "behind_by": 265,
+          "behind_by": 267,
           "translator_change": true,
           "regression_test_change": true,
-          "workflow_noise": true
+          "workflow_noise": true,
+          "unrelated_files": [
+            "workflow/benchmark/documentation files"
+          ]
         },
         {
           "seed": 25,
@@ -667,10 +734,13 @@
           "head_sha": "44371acf2b45dcd857b919921eb4c05544490dde",
           "status": "diverged",
           "ahead_by": 24,
-          "behind_by": 265,
+          "behind_by": 267,
           "translator_change": true,
           "regression_test_change": true,
-          "workflow_noise": true
+          "workflow_noise": true,
+          "unrelated_files": [
+            "workflow/benchmark/documentation files"
+          ]
         },
         {
           "seed": 26,
@@ -679,10 +749,13 @@
           "head_sha": "8b35694bedf245a4d7adbc75b5e7cd18a6c23ce3",
           "status": "diverged",
           "ahead_by": 25,
-          "behind_by": 265,
+          "behind_by": 267,
           "translator_change": true,
           "regression_test_change": true,
-          "workflow_noise": true
+          "workflow_noise": true,
+          "unrelated_files": [
+            "workflow/benchmark/documentation files"
+          ]
         },
         {
           "seed": 27,
@@ -691,10 +764,13 @@
           "head_sha": "1583da344a41500d0e9f3c50ab9394ec199cad20",
           "status": "diverged",
           "ahead_by": 20,
-          "behind_by": 265,
+          "behind_by": 267,
           "translator_change": true,
           "regression_test_change": true,
-          "workflow_noise": true
+          "workflow_noise": true,
+          "unrelated_files": [
+            "workflow/benchmark/documentation files"
+          ]
         },
         {
           "seed": 28,
@@ -703,10 +779,13 @@
           "head_sha": "29fa42546937ce64e540a6c2265baa9754b885b2",
           "status": "diverged",
           "ahead_by": 19,
-          "behind_by": 265,
+          "behind_by": 267,
           "translator_change": true,
           "regression_test_change": true,
-          "workflow_noise": true
+          "workflow_noise": true,
+          "unrelated_files": [
+            "workflow/benchmark/documentation files"
+          ]
         },
         {
           "seed": 29,
@@ -715,10 +794,13 @@
           "head_sha": "ee8146920919bbfb44a24513cc7731d2808d8192",
           "status": "diverged",
           "ahead_by": 20,
-          "behind_by": 265,
+          "behind_by": 267,
           "translator_change": true,
           "regression_test_change": true,
-          "workflow_noise": true
+          "workflow_noise": true,
+          "unrelated_files": [
+            "workflow/benchmark/documentation files"
+          ]
         },
         {
           "seed": 30,
@@ -727,14 +809,17 @@
           "head_sha": "400bbb88a7eed15a5a4da90411afa0bf084f1905",
           "status": "diverged",
           "ahead_by": 30,
-          "behind_by": 259,
+          "behind_by": 261,
           "translator_change": true,
           "regression_test_change": true,
-          "workflow_noise": true
+          "workflow_noise": true,
+          "unrelated_files": [
+            "workflow/benchmark/documentation files"
+          ]
         }
       ],
       "latest_comparison": {
-        "current_main_sha": "5513b8d005dc4f24bc496f9690607b2e94d9dd6e",
+        "current_main_sha": "f3bcea96c6eaee446453b0f463839e75ea412d72",
         "distinct_branch_heads": 30,
         "existing_branches": 30,
         "all_30_diverged": true,
@@ -787,15 +872,15 @@
     }
   },
   "current_baseline": {
-    "score": 262,
+    "score": 266,
     "denominator": 500,
-    "percent": 52.4,
-    "source_run": 45891121727,
-    "source_sha": "cb1691258bde56901e0e4e3f124e8f79e96016d4",
-    "baseline_sha": "cb1691258bde56901e0e4e3f124e8f79e96016d4",
-    "current_main_sha": "cb1691258bde56901e0e4e3f124e8f79e96016d4",
+    "percent": 53.2,
+    "source_run": 46179199808,
+    "source_sha": "f3bcea96c6eaee446453b0f463839e75ea412d72",
+    "baseline_sha": "f3bcea96c6eaee446453b0f463839e75ea412d72",
+    "current_main_sha": "f3bcea96c6eaee446453b0f463839e75ea412d72",
     "base_ref": "main",
-    "kind": "current_main_verified",
+    "kind": "current_main_verified_exact",
     "corpus": "X-COBOL v2",
     "dataset": "X-COBOL v2",
     "dataset_url": "https://zenodo.org/records/14269462",
@@ -805,25 +890,37 @@
     "archive_md5_verified": true,
     "sample_complete": true,
     "unique_case_ids": 500,
+    "unique_source_hashes": 500,
     "comparison": "exact stdout bytes and process return code against GnuCOBOL",
-    "translator_blob_sha": "4a7562627d161580470f1b0522cda0b094f635b0",
     "reference_fingerprint_coverage": {
       "complete_cases": 500,
       "missing_cases": 0,
       "missing_case_ids": []
     },
-    "shards": [
-      {
-        "skip": 500,
-        "target": 500,
-        "tested": 500,
-        "passed": 262,
-        "failed": 238
-      }
+    "artifact_id": 15277204986,
+    "artifact_name": "pr-tournament-baseline-46179199808",
+    "workflow_run_conclusion": "success",
+    "baseline_job_conclusion": "success",
+    "previous_same_sha_run": 46140063118,
+    "previous_same_sha_score": 267,
+    "previous_same_sha_percent": 53.4,
+    "same_500_case_ids": true,
+    "same_500_source_hashes": true,
+    "source_hash_mismatches": 0,
+    "status_flip_case_ids": [
+      "exec84-2-03eae98697"
     ],
-    "note": "Run 45891121727 completed on exact main SHA cb1691258bde56901e0e4e3f124e8f79e96016d4. Artifact pr-tournament-baseline-45891121727 contains 500 unique IDs, 500 complete GnuCOBOL stdout SHA-256/length/return-code fingerprints, X-COBOL v2 MD5 cbd974caed72b0836777dc2305928ed3 verified, skip=500 and target=500; 262 passed and 238 failed.",
-    "main_sha_at_audit": "cb1691258bde56901e0e4e3f124e8f79e96016d4",
-    "main_head_at_audit": "cb1691258bde56901e0e4e3f124e8f79e96016d4"
+    "oracle_drift_count": 7,
+    "oracle_drift_case_ids": [
+      "cob-simpleinventory-6af451140a",
+      "collatz-6e335e6eda",
+      "date1-f31ce2734d",
+      "intrdate-0517c3d81c",
+      "pullydis-9e45af6c84",
+      "randombingo-e50339cc12",
+      "randomnumbers-d8fc7ee85b"
+    ],
+    "note": "Run 46179199808 terminó sobre el SHA exacto f3bcea96c6eaee446453b0f463839e75ea412d72: 266/500 (53,2%). Artefacto descargado e inspeccionado: 500 filas, 500 IDs únicos, 500 hashes de fuente, 500 fingerprints GnuCOBOL completos, X-COBOL v2 MD5 cbd974caed72b0836777dc2305928ed3 verificado, skip=500 y target=500. La repetición anterior del mismo SHA, run 46140063118, obtuvo 267/500; las 500 IDs y hashes coinciden. El único cambio de estado fue exec84-2-03eae98697, que pasó en 461400 y agotó el timeout de traducción en 461791. Siete fingerprints stdout frescas de GnuCOBOL variaron; se registran como deriva diagnóstica, no como cambios de fuente ni mejoras."
   },
   "additional_candidate_evaluations": {
     "inspect_characters": {
@@ -1421,8 +1518,8 @@
     ]
   },
   "candidate_branch_audit": {
-    "compared_against_main": "5513b8d005dc4f24bc496f9690607b2e94d9dd6e",
-    "current_main_sha": "5513b8d005dc4f24bc496f9690607b2e94d9dd6e",
+    "compared_against_main": "f3bcea96c6eaee446453b0f463839e75ea412d72",
+    "current_main_sha": "f3bcea96c6eaee446453b0f463839e75ea412d72",
     "total_manifest_branches": 30,
     "existing_branches": 30,
     "missing_branches": [],
@@ -1474,10 +1571,11 @@
         "head_sha": "37abd23b987b974db0ae06354136bc1fd004f0d5",
         "status": "diverged",
         "ahead_by": 4,
-        "behind_by": 219,
+        "behind_by": 221,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": false
+        "workflow_noise": false,
+        "unrelated_files": []
       },
       {
         "seed": 2,
@@ -1486,10 +1584,11 @@
         "head_sha": "4306becb6bde2247293f78f8a12fdf4ecedac3be",
         "status": "diverged",
         "ahead_by": 3,
-        "behind_by": 215,
+        "behind_by": 217,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": false
+        "workflow_noise": false,
+        "unrelated_files": []
       },
       {
         "seed": 3,
@@ -1498,10 +1597,11 @@
         "head_sha": "cb71da7c3aadc6af893231831124d39505aee78a",
         "status": "diverged",
         "ahead_by": 3,
-        "behind_by": 215,
+        "behind_by": 217,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": false
+        "workflow_noise": false,
+        "unrelated_files": []
       },
       {
         "seed": 4,
@@ -1510,10 +1610,11 @@
         "head_sha": "7d27fb7871fc9658bc268da00288512f45e0f22c",
         "status": "diverged",
         "ahead_by": 3,
-        "behind_by": 215,
+        "behind_by": 217,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": false
+        "workflow_noise": false,
+        "unrelated_files": []
       },
       {
         "seed": 5,
@@ -1522,10 +1623,11 @@
         "head_sha": "1186269c3d815ef91513d8afee3936a2ee8908f7",
         "status": "diverged",
         "ahead_by": 3,
-        "behind_by": 219,
+        "behind_by": 221,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": false
+        "workflow_noise": false,
+        "unrelated_files": []
       },
       {
         "seed": 6,
@@ -1534,10 +1636,11 @@
         "head_sha": "f884b1f2e33f341ea269e5d2a29aa88024b115c6",
         "status": "diverged",
         "ahead_by": 5,
-        "behind_by": 215,
+        "behind_by": 217,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": false
+        "workflow_noise": false,
+        "unrelated_files": []
       },
       {
         "seed": 7,
@@ -1546,10 +1649,11 @@
         "head_sha": "4861fcdf522bfe7358a718badf91fa978745dc9d",
         "status": "diverged",
         "ahead_by": 3,
-        "behind_by": 215,
+        "behind_by": 217,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": false
+        "workflow_noise": false,
+        "unrelated_files": []
       },
       {
         "seed": 8,
@@ -1558,10 +1662,11 @@
         "head_sha": "4444a957f2dd310a3d985faa2a4e4ea536da4c75",
         "status": "diverged",
         "ahead_by": 4,
-        "behind_by": 219,
+        "behind_by": 221,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": false
+        "workflow_noise": false,
+        "unrelated_files": []
       },
       {
         "seed": 9,
@@ -1570,10 +1675,11 @@
         "head_sha": "fcca7c8cbff82f2445adb56a4347cdfb1e1009bc",
         "status": "diverged",
         "ahead_by": 4,
-        "behind_by": 215,
+        "behind_by": 217,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": false
+        "workflow_noise": false,
+        "unrelated_files": []
       },
       {
         "seed": 10,
@@ -1582,10 +1688,11 @@
         "head_sha": "7aa52ae026349d076e4b04d0b160d658f95ac0e1",
         "status": "diverged",
         "ahead_by": 3,
-        "behind_by": 23,
+        "behind_by": 25,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": false
+        "workflow_noise": false,
+        "unrelated_files": []
       },
       {
         "seed": 11,
@@ -1594,10 +1701,14 @@
         "head_sha": "4b5b5799c034c114478684638265a1eb22d4d8db",
         "status": "diverged",
         "ahead_by": 3,
-        "behind_by": 696,
+        "behind_by": 698,
         "translator_change": false,
         "regression_test_change": false,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          ".github/workflows/external-cobol-corpus.yml",
+          "docs/ci-validation-probe.md"
+        ]
       },
       {
         "seed": 12,
@@ -1606,10 +1717,14 @@
         "head_sha": "5c7009b07939f50a81cf9f84189ce050e350bb8a",
         "status": "diverged",
         "ahead_by": 2,
-        "behind_by": 608,
+        "behind_by": 610,
         "translator_change": false,
         "regression_test_change": false,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          ".github/workflows/external-cobol-corpus.yml",
+          "docs/ci-validation-probe.md"
+        ]
       },
       {
         "seed": 13,
@@ -1618,10 +1733,14 @@
         "head_sha": "fa840f19225e9ed5dec40de0fec8059bc9b96eb3",
         "status": "diverged",
         "ahead_by": 2,
-        "behind_by": 604,
+        "behind_by": 606,
         "translator_change": false,
         "regression_test_change": false,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          ".github/workflows/external-cobol-corpus.yml",
+          "docs/ci-validation-probe.md"
+        ]
       },
       {
         "seed": 14,
@@ -1630,10 +1749,14 @@
         "head_sha": "764f875aa9f0787a47f5edcaaed1e5c61a24f353",
         "status": "diverged",
         "ahead_by": 2,
-        "behind_by": 603,
+        "behind_by": 605,
         "translator_change": false,
         "regression_test_change": false,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          ".github/workflows/external-cobol-corpus.yml",
+          "docs/ci-validation-probe.md"
+        ]
       },
       {
         "seed": 15,
@@ -1642,10 +1765,14 @@
         "head_sha": "10fca4d93508285814c6fbfca349aec34a305b94",
         "status": "diverged",
         "ahead_by": 2,
-        "behind_by": 601,
+        "behind_by": 603,
         "translator_change": false,
         "regression_test_change": false,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          ".github/workflows/external-cobol-corpus.yml",
+          "docs/ci-validation-probe.md"
+        ]
       },
       {
         "seed": 16,
@@ -1654,10 +1781,13 @@
         "head_sha": "fb3e6416709d37f229071dcfd7e1e272858dfa0a",
         "status": "diverged",
         "ahead_by": 394,
-        "behind_by": 599,
+        "behind_by": 601,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 17,
@@ -1666,10 +1796,13 @@
         "head_sha": "6515c1fbba6dc44981f6d3c2754c2e627df89dd2",
         "status": "diverged",
         "ahead_by": 66,
-        "behind_by": 549,
+        "behind_by": 551,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 18,
@@ -1678,10 +1811,13 @@
         "head_sha": "61d5029cf5a04f1cba1bc85855c3ba4d74ca8695",
         "status": "diverged",
         "ahead_by": 58,
-        "behind_by": 549,
+        "behind_by": 551,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 19,
@@ -1690,10 +1826,13 @@
         "head_sha": "21fcbbb1c4fb23d5529cb68140fe7a2aeffe1174",
         "status": "diverged",
         "ahead_by": 6,
-        "behind_by": 361,
+        "behind_by": 363,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 20,
@@ -1702,10 +1841,13 @@
         "head_sha": "a4af64d5c645e60789477f68259f174b948a2795",
         "status": "diverged",
         "ahead_by": 15,
-        "behind_by": 336,
+        "behind_by": 338,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 21,
@@ -1714,10 +1856,13 @@
         "head_sha": "8920282d5887afa03ddcc0030cda2f3ee02b7cbc",
         "status": "diverged",
         "ahead_by": 8,
-        "behind_by": 336,
+        "behind_by": 338,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 22,
@@ -1726,10 +1871,13 @@
         "head_sha": "9af10c71c21857e3a8fed1a4a4e1cc1bd14b48b2",
         "status": "diverged",
         "ahead_by": 37,
-        "behind_by": 336,
+        "behind_by": 338,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 23,
@@ -1738,10 +1886,13 @@
         "head_sha": "72c1167b1734cbde9a562bdb84ba03671d4085f0",
         "status": "diverged",
         "ahead_by": 25,
-        "behind_by": 268,
+        "behind_by": 270,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 24,
@@ -1750,10 +1901,13 @@
         "head_sha": "7362107d657ef268d4f3200107ba4d692c40ad32",
         "status": "diverged",
         "ahead_by": 24,
-        "behind_by": 265,
+        "behind_by": 267,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 25,
@@ -1762,10 +1916,13 @@
         "head_sha": "44371acf2b45dcd857b919921eb4c05544490dde",
         "status": "diverged",
         "ahead_by": 24,
-        "behind_by": 265,
+        "behind_by": 267,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 26,
@@ -1774,10 +1931,13 @@
         "head_sha": "8b35694bedf245a4d7adbc75b5e7cd18a6c23ce3",
         "status": "diverged",
         "ahead_by": 25,
-        "behind_by": 265,
+        "behind_by": 267,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 27,
@@ -1786,10 +1946,13 @@
         "head_sha": "1583da344a41500d0e9f3c50ab9394ec199cad20",
         "status": "diverged",
         "ahead_by": 20,
-        "behind_by": 265,
+        "behind_by": 267,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 28,
@@ -1798,10 +1961,13 @@
         "head_sha": "29fa42546937ce64e540a6c2265baa9754b885b2",
         "status": "diverged",
         "ahead_by": 19,
-        "behind_by": 265,
+        "behind_by": 267,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 29,
@@ -1810,10 +1976,13 @@
         "head_sha": "ee8146920919bbfb44a24513cc7731d2808d8192",
         "status": "diverged",
         "ahead_by": 20,
-        "behind_by": 265,
+        "behind_by": 267,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 30,
@@ -1822,14 +1991,17 @@
         "head_sha": "400bbb88a7eed15a5a4da90411afa0bf084f1905",
         "status": "diverged",
         "ahead_by": 30,
-        "behind_by": 259,
+        "behind_by": 261,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       }
     ],
     "latest_comparison": {
-      "current_main_sha": "5513b8d005dc4f24bc496f9690607b2e94d9dd6e",
+      "current_main_sha": "f3bcea96c6eaee446453b0f463839e75ea412d72",
       "distinct_branch_heads": 30,
       "existing_branches": 30,
       "all_30_diverged": true,
@@ -1905,12 +2077,7 @@
       "closed_unmerged": false,
       "note": "Paired run 45812887898 scored 267/500 against its frozen main oracle (263/500 baseline), +4 and zero regressions. Re-scoring the exact candidate outputs against later exact-main artifact run 45891121727 on the same SHA gives 266/500 vs 262/500, the same four gains and zero regressions. All four gain IDs have stable GnuCOBOL fingerprints across both baselines; nine oracle drifts occurred in other IDs. Candidate unit suite passed. Aggregate translation time fell from 427.46 s to 300.08 s (29.8%)."
     },
-    "candidate_queue": [
-      {
-        "pr": 407,
-        "reason": "INSPECT TALLYING/REPLACING candidate with full-suite success and +4/0 casewise result; remeasure on post-#408 main"
-      }
-    ],
+    "candidate_queue": [],
     "isolation_scope": {
       "enforced": true,
       "allowed_paths": [
@@ -1974,7 +2141,7 @@
       "decision": "ineligible_no_gain_oracle_drift",
       "note": "Official paired comparison: 263/500 vs 263/500, 500 comparable cases, zero new passes, zero regressions, eight oracle drifts. Both NIST motivating cases still time out. The one-off exec84 timeout-boundary pass in the independent sharded run did not reproduce as a gain in the paired run."
     },
-    "latest_scheduled_run": 45891121727,
+    "latest_scheduled_run": 46179199808,
     "auto_discover_open_prs": false,
     "auto_discover_manifest_queue": true,
     "discovery_source": "current_main_pr_tournament.candidate_queue",
@@ -2089,8 +2256,8 @@
       "regressions": 0,
       "regressed_case_ids": []
     },
-    "latest_push_run": 45991488629,
-    "latest_push_run_conclusion": "in_progress",
+    "latest_push_run": 46140063118,
+    "latest_push_run_conclusion": "success",
     "latest_push_run_candidate_count": 0
   },
   "latest_16_candidate_tournament": {
@@ -2106,33 +2273,31 @@
     "decision": "discovery_failure_not_a_completed_tournament"
   },
   "latest_verified_code_equivalent_main": {
-    "score": 263,
+    "score": 266,
     "denominator": 500,
-    "percent": 52.6,
-    "measured_run": 45696510554,
-    "measured_sha": "cb1691258bde56901e0e4e3f124e8f79e96016d4",
-    "current_main_sha": "cb1691258bde56901e0e4e3f124e8f79e96016d4",
-    "current_main_translator_blob_sha": "4a7562627d161580470f1b0522cda0b094f635b0",
-    "measured_translator_blob_sha": "4a7562627d161580470f1b0522cda0b094f635b0",
+    "percent": 53.2,
+    "measured_run": 46179199808,
+    "measured_sha": "f3bcea96c6eaee446453b0f463839e75ea412d72",
+    "current_main_sha": "f3bcea96c6eaee446453b0f463839e75ea412d72",
     "code_equivalent": true,
     "exact_run_on_current_main_sha": true,
-    "reason": "Run 45696510554 measured exact main cb1691258bde56901e0e4e3f124e8f79e96016d4 with all 500 X-COBOL v2 cases and complete GnuCOBOL fingerprints."
+    "reason": "Run 46179199808 completó los 500 casos sobre el SHA exacto actual f3bcea96 y verificó el artefacto X-COBOL v2 completo."
   },
   "latest_paired_pr_tournament": {
-    "run": 45812887898,
-    "url": "https://github.com/orbitalronin94/cobol2py/actions/runs/45812887898",
-    "baseline_run": 45812887898,
-    "baseline_sha": "cb1691258bde56901e0e4e3f124e8f79e96016d4",
+    "run": 46061895588,
+    "url": "https://github.com/orbitalronin94/cobol2py/actions/runs/46061895588",
+    "baseline_run": 46061895588,
+    "baseline_sha": "2dcf47bf3376289aca011ea98b84aa4b52c3956c",
     "candidate_pr": 407,
-    "candidate_head_sha": "a431d2f8f7cac6e720a212baad76fa447e5f98ee",
-    "candidate_merge_sha": "c220e2d8b2f83c51db393eea2ced093d77f764f3",
+    "candidate_head_sha": "f2b62539e5c66f88917773698354f97f289a987b",
+    "candidate_merge_sha": "e35d9c9e31c287a4dc4e579af114b514f1ee236c",
     "baseline_score": 263,
-    "candidate_score": 267,
+    "candidate_score": 266,
+    "denominator": 500,
     "comparable_cases": 500,
     "source_hash_matches": 500,
-    "new_passes": 4,
+    "new_passes": 3,
     "new_pass_case_ids": [
-      "exec84-2-03eae98697",
       "nc122a-0a3c88dcdf",
       "nc122a-531a96359c",
       "nc2214-2-fdbb829806"
@@ -2151,48 +2316,56 @@
       "rock-paper-scissors-ad6321acf1",
       "rolldice-08e3de1a0e"
     ],
+    "candidate_report_fresh_oracle_score": 267,
+    "scoring_oracle": "frozen main GnuCOBOL stdout SHA-256, byte length and return code per case ID",
+    "candidate_translation_seconds": 300.694417,
+    "baseline_translation_seconds": 339.916215,
+    "unit_suite_conclusion": "success",
+    "archive_md5_verified": true,
     "eligible": true,
     "status": "completed",
-    "unit_suite_conclusion": "success",
-    "decision": "eligible_four_gains_zero_regressions_pending_new_main_sha_remeasurement"
+    "promotion_status": "merged",
+    "merge_commit_sha": "f3bcea96c6eaee446453b0f463839e75ea412d72",
+    "decision": "winner_merged_after_three_new_passes_and_zero_casewise_regressions",
+    "note": "The candidate report's raw passed count is 267 against freshly generated GnuCOBOL fingerprints. The authoritative frozen-main comparison is 266/500: +3 cases, 0 regressions. Nine fresh GnuCOBOL fingerprints drifted, but the scoring oracle remained the frozen main artifact; all 500 source hashes and IDs matched."
   },
   "latest_baseline_artifact_check": {
-    "run": 45696510554,
-    "url": "https://github.com/orbitalronin94/cobol2py/actions/runs/45696510554",
-    "baseline_sha": "cb1691258bde56901e0e4e3f124e8f79e96016d4",
-    "score": 263,
+    "run": 46179199808,
+    "url": "https://github.com/orbitalronin94/cobol2py/actions/runs/46179199808",
+    "baseline_sha": "f3bcea96c6eaee446453b0f463839e75ea412d72",
+    "score": 266,
     "denominator": 500,
-    "percent": 52.6,
+    "percent": 53.2,
     "tested": 500,
     "unique_case_ids": 500,
+    "unique_source_hashes": 500,
+    "reference_fingerprint_coverage": 500,
     "skip": 500,
     "target": 500,
     "corpus": "X-COBOL v2",
     "archive_md5_expected": "cbd974caed72b0836777dc2305928ed3",
     "archive_md5_verified": true,
-    "reference_fingerprint_coverage": 500,
     "baseline_job_conclusion": "success",
     "workflow_conclusion": "success",
-    "artifact_id": 15064140417,
-    "final_artifact": "pr-tournament-baseline-45696510554",
-    "note": "Exact-SHA baseline artifact downloaded and inspected: 500 rows, unique IDs, full oracle fingerprints, pinned archive verified, 263/500 exact matches."
+    "artifact_id": 15277204986,
+    "final_artifact": "pr-tournament-baseline-46179199808",
+    "note": "Artefacto exact-SHA descargado y comprobado: 500 filas, 500 IDs y source hashes únicos, 500 fingerprints GnuCOBOL completos, checksum fijado verificado y 266/500 coincidencias exactas."
   },
   "latest_candidate_artifact_comparison": {
-    "run": 45812887898,
-    "url": "https://github.com/orbitalronin94/cobol2py/actions/runs/45812887898",
-    "baseline_run": 45891121727,
-    "baseline_sha": "cb1691258bde56901e0e4e3f124e8f79e96016d4",
-    "baseline_score": 262,
+    "run": 46061895588,
+    "url": "https://github.com/orbitalronin94/cobol2py/actions/runs/46061895588",
+    "baseline_run": 46061895588,
+    "baseline_sha": "2dcf47bf3376289aca011ea98b84aa4b52c3956c",
+    "baseline_score": 263,
     "candidate_pr": 407,
-    "candidate_head_sha": "a431d2f8f7cac6e720a212baad76fa447e5f98ee",
-    "candidate_merge_sha": "c220e2d8b2f83c51db393eea2ced093d77f764f3",
+    "candidate_head_sha": "f2b62539e5c66f88917773698354f97f289a987b",
+    "candidate_merge_sha": "e35d9c9e31c287a4dc4e579af114b514f1ee236c",
     "candidate_score": 266,
     "denominator": 500,
     "comparable_cases": 500,
     "source_hash_matches": 500,
-    "new_passes": 4,
+    "new_passes": 3,
     "new_pass_case_ids": [
-      "exec84-2-03eae98697",
       "nc122a-0a3c88dcdf",
       "nc122a-531a96359c",
       "nc2214-2-fdbb829806"
@@ -2211,343 +2384,448 @@
       "rock-paper-scissors-ad6321acf1",
       "rolldice-08e3de1a0e"
     ],
-    "method": "re-score the exact candidate stdout SHA-256/byte length/return-code rows against the later complete exact-main artifact; verify the same 500 IDs and source SHA-256 values",
     "archive_md5_verified": true,
-    "eligible": true,
-    "decision": "eligible_four_gains_zero_regressions_pending_remeasurement_on_new_main_sha",
-    "note": "The four gain IDs have unchanged GnuCOBOL fingerprints between the paired baseline and later exact-main baseline; the nine oracle drifts are outside the gain set."
+    "method": "Compare each candidate stdout SHA-256, byte length and return code against the frozen main GnuCOBOL fingerprint for the same case ID; verify all 500 source SHA-256 values and IDs.",
+    "candidate_report_fresh_oracle_score": 267,
+    "decision": "eligible_and_merged",
+    "note": "Candidate report raw score 267 uses fresh GnuCOBOL references. Frozen-main casewise score is 266/500 versus 263/500, with exactly three new passes and zero regressions."
   },
-  "latest_main_holdout_run": 45891121727,
+  "latest_main_holdout_run": 46179199808,
   "branch_comparisons": [
     {
       "seed": 1,
+      "id": "syntax-condition-operators",
       "branch": "experiment-failure-seed/01-syntax-condition-operators",
       "head_sha": "37abd23b987b974db0ae06354136bc1fd004f0d5",
       "status": "diverged",
       "ahead_by": 4,
-      "behind_by": 217,
+      "behind_by": 221,
       "translator_change": true,
       "regression_test_change": true,
-      "workflow_noise": false
+      "workflow_noise": false,
+      "unrelated_files": []
     },
     {
       "seed": 2,
+      "id": "syntax-abbreviated-relations",
       "branch": "experiment-failure-seed/02-syntax-abbreviated-relations",
       "head_sha": "4306becb6bde2247293f78f8a12fdf4ecedac3be",
       "status": "diverged",
       "ahead_by": 3,
-      "behind_by": 213,
+      "behind_by": 217,
       "translator_change": true,
       "regression_test_change": true,
-      "workflow_noise": false
+      "workflow_noise": false,
+      "unrelated_files": []
     },
     {
       "seed": 3,
+      "id": "syntax-multidimensional-subscripts",
       "branch": "experiment-failure-seed/03-syntax-multidimensional-subscripts",
       "head_sha": "cb71da7c3aadc6af893231831124d39505aee78a",
       "status": "diverged",
       "ahead_by": 3,
-      "behind_by": 213,
+      "behind_by": 217,
       "translator_change": true,
       "regression_test_change": true,
-      "workflow_noise": false
+      "workflow_noise": false,
+      "unrelated_files": []
     },
     {
       "seed": 4,
+      "id": "syntax-reference-modification",
       "branch": "experiment-failure-seed/04-syntax-reference-modification",
       "head_sha": "7d27fb7871fc9658bc268da00288512f45e0f22c",
       "status": "diverged",
       "ahead_by": 3,
-      "behind_by": 213,
+      "behind_by": 217,
       "translator_change": true,
       "regression_test_change": true,
-      "workflow_noise": false
+      "workflow_noise": false,
+      "unrelated_files": []
     },
     {
       "seed": 5,
+      "id": "syntax-inspect-before-after",
       "branch": "experiment-failure-seed/05-syntax-inspect-before-after",
       "head_sha": "1186269c3d815ef91513d8afee3936a2ee8908f7",
       "status": "diverged",
       "ahead_by": 3,
-      "behind_by": 217,
+      "behind_by": 221,
       "translator_change": true,
       "regression_test_change": true,
-      "workflow_noise": false
+      "workflow_noise": false,
+      "unrelated_files": []
     },
     {
       "seed": 6,
+      "id": "syntax-inspect-replacing",
       "branch": "experiment-failure-seed/06-syntax-inspect-replacing",
       "head_sha": "f884b1f2e33f341ea269e5d2a29aa88024b115c6",
       "status": "diverged",
       "ahead_by": 5,
-      "behind_by": 213,
+      "behind_by": 217,
       "translator_change": true,
       "regression_test_change": true,
-      "workflow_noise": false
+      "workflow_noise": false,
+      "unrelated_files": []
     },
     {
       "seed": 7,
+      "id": "syntax-string-delimited",
       "branch": "experiment-failure-seed/07-syntax-string-delimited",
       "head_sha": "4861fcdf522bfe7358a718badf91fa978745dc9d",
       "status": "diverged",
       "ahead_by": 3,
-      "behind_by": 213,
+      "behind_by": 217,
       "translator_change": true,
       "regression_test_change": true,
-      "workflow_noise": false
+      "workflow_noise": false,
+      "unrelated_files": []
     },
     {
       "seed": 8,
+      "id": "syntax-unstring-multiple-delimiters",
       "branch": "experiment-failure-seed/08-syntax-unstring-multiple-delimiters",
       "head_sha": "4444a957f2dd310a3d985faa2a4e4ea536da4c75",
+      "status": "diverged",
+      "ahead_by": 4,
+      "behind_by": 221,
+      "translator_change": true,
+      "regression_test_change": true,
+      "workflow_noise": false,
+      "unrelated_files": []
+    },
+    {
+      "seed": 9,
+      "id": "syntax-perform-inline",
+      "branch": "experiment-failure-seed/09-syntax-perform-inline",
+      "head_sha": "fcca7c8cbff82f2445adb56a4347cdfb1e1009bc",
       "status": "diverged",
       "ahead_by": 4,
       "behind_by": 217,
       "translator_change": true,
       "regression_test_change": true,
-      "workflow_noise": false
-    },
-    {
-      "seed": 9,
-      "branch": "experiment-failure-seed/09-syntax-perform-inline",
-      "head_sha": "fcca7c8cbff82f2445adb56a4347cdfb1e1009bc",
-      "status": "diverged",
-      "ahead_by": 4,
-      "behind_by": 213,
-      "translator_change": true,
-      "regression_test_change": true,
-      "workflow_noise": false
+      "workflow_noise": false,
+      "unrelated_files": []
     },
     {
       "seed": 10,
+      "id": "syntax-evaluate-also",
       "branch": "experiment-failure-seed/10-syntax-evaluate-also-rebuilt",
       "head_sha": "7aa52ae026349d076e4b04d0b160d658f95ac0e1",
       "status": "diverged",
       "ahead_by": 3,
-      "behind_by": 21,
+      "behind_by": 25,
       "translator_change": true,
       "regression_test_change": true,
-      "workflow_noise": false
+      "workflow_noise": false,
+      "unrelated_files": []
     },
     {
       "seed": 11,
+      "id": "runtime-initialize-replacing",
       "branch": "experiment-failure-seed/11-runtime-initialize-replacing",
       "head_sha": "4b5b5799c034c114478684638265a1eb22d4d8db",
       "status": "diverged",
       "ahead_by": 3,
-      "behind_by": 694,
+      "behind_by": 698,
       "translator_change": false,
       "regression_test_change": false,
-      "workflow_noise": true
+      "workflow_noise": true,
+      "unrelated_files": [
+        ".github/workflows/external-cobol-corpus.yml",
+        "docs/ci-validation-probe.md"
+      ]
     },
     {
       "seed": 12,
+      "id": "runtime-initialize-occurs",
       "branch": "experiment-failure-seed/12-runtime-initialize-occurs",
       "head_sha": "5c7009b07939f50a81cf9f84189ce050e350bb8a",
+      "status": "diverged",
+      "ahead_by": 2,
+      "behind_by": 610,
+      "translator_change": false,
+      "regression_test_change": false,
+      "workflow_noise": true,
+      "unrelated_files": [
+        ".github/workflows/external-cobol-corpus.yml",
+        "docs/ci-validation-probe.md"
+      ]
+    },
+    {
+      "seed": 13,
+      "id": "runtime-filler-storage",
+      "branch": "experiment-failure-seed/13-runtime-filler-storage",
+      "head_sha": "fa840f19225e9ed5dec40de0fec8059bc9b96eb3",
       "status": "diverged",
       "ahead_by": 2,
       "behind_by": 606,
       "translator_change": false,
       "regression_test_change": false,
-      "workflow_noise": true
-    },
-    {
-      "seed": 13,
-      "branch": "experiment-failure-seed/13-runtime-filler-storage",
-      "head_sha": "fa840f19225e9ed5dec40de0fec8059bc9b96eb3",
-      "status": "diverged",
-      "ahead_by": 2,
-      "behind_by": 602,
-      "translator_change": false,
-      "regression_test_change": false,
-      "workflow_noise": true
+      "workflow_noise": true,
+      "unrelated_files": [
+        ".github/workflows/external-cobol-corpus.yml",
+        "docs/ci-validation-probe.md"
+      ]
     },
     {
       "seed": 14,
+      "id": "runtime-redefines-overlay",
       "branch": "experiment-failure-seed/14-runtime-redefines-overlay",
       "head_sha": "764f875aa9f0787a47f5edcaaed1e5c61a24f353",
       "status": "diverged",
       "ahead_by": 2,
-      "behind_by": 601,
+      "behind_by": 605,
       "translator_change": false,
       "regression_test_change": false,
-      "workflow_noise": true
+      "workflow_noise": true,
+      "unrelated_files": [
+        ".github/workflows/external-cobol-corpus.yml",
+        "docs/ci-validation-probe.md"
+      ]
     },
     {
       "seed": 15,
+      "id": "runtime-numeric-move",
       "branch": "experiment-failure-seed/15-runtime-numeric-move",
       "head_sha": "10fca4d93508285814c6fbfca349aec34a305b94",
       "status": "diverged",
       "ahead_by": 2,
-      "behind_by": 599,
+      "behind_by": 603,
       "translator_change": false,
       "regression_test_change": false,
-      "workflow_noise": true
+      "workflow_noise": true,
+      "unrelated_files": [
+        ".github/workflows/external-cobol-corpus.yml",
+        "docs/ci-validation-probe.md"
+      ]
     },
     {
       "seed": 16,
+      "id": "runtime-decimal-arithmetic",
       "branch": "experiment-failure-seed/16-runtime-decimal-arithmetic",
       "head_sha": "fb3e6416709d37f229071dcfd7e1e272858dfa0a",
       "status": "diverged",
       "ahead_by": 394,
-      "behind_by": 597,
+      "behind_by": 601,
       "translator_change": true,
       "regression_test_change": true,
-      "workflow_noise": true
+      "workflow_noise": true,
+      "unrelated_files": [
+        "workflow/benchmark/documentation files"
+      ]
     },
     {
       "seed": 17,
+      "id": "runtime-rounded-size-error",
       "branch": "experiment-failure-seed/17-runtime-rounded-size-error",
       "head_sha": "6515c1fbba6dc44981f6d3c2754c2e627df89dd2",
       "status": "diverged",
       "ahead_by": 66,
-      "behind_by": 547,
+      "behind_by": 551,
       "translator_change": true,
       "regression_test_change": true,
-      "workflow_noise": true
+      "workflow_noise": true,
+      "unrelated_files": [
+        "workflow/benchmark/documentation files"
+      ]
     },
     {
       "seed": 18,
+      "id": "runtime-divide-remainder",
       "branch": "experiment-failure-seed/18-runtime-divide-remainder",
       "head_sha": "61d5029cf5a04f1cba1bc85855c3ba4d74ca8695",
       "status": "diverged",
       "ahead_by": 58,
-      "behind_by": 547,
+      "behind_by": 551,
       "translator_change": true,
       "regression_test_change": true,
-      "workflow_noise": true
+      "workflow_noise": true,
+      "unrelated_files": [
+        "workflow/benchmark/documentation files"
+      ]
     },
     {
       "seed": 19,
+      "id": "runtime-table-boundaries",
       "branch": "experiment-failure-seed/19-runtime-table-boundaries",
       "head_sha": "21fcbbb1c4fb23d5529cb68140fe7a2aeffe1174",
       "status": "diverged",
       "ahead_by": 6,
-      "behind_by": 359,
+      "behind_by": 363,
       "translator_change": true,
       "regression_test_change": true,
-      "workflow_noise": true
+      "workflow_noise": true,
+      "unrelated_files": [
+        "workflow/benchmark/documentation files"
+      ]
     },
     {
       "seed": 20,
+      "id": "runtime-search-all-key",
       "branch": "experiment-failure-seed/20-runtime-search-all-key",
       "head_sha": "a4af64d5c645e60789477f68259f174b948a2795",
       "status": "diverged",
       "ahead_by": 15,
-      "behind_by": 334,
+      "behind_by": 338,
       "translator_change": true,
       "regression_test_change": true,
-      "workflow_noise": true
+      "workflow_noise": true,
+      "unrelated_files": [
+        "workflow/benchmark/documentation files"
+      ]
     },
     {
       "seed": 21,
+      "id": "runtime-search-serial",
       "branch": "experiment-failure-seed/21-runtime-search-serial",
       "head_sha": "8920282d5887afa03ddcc0030cda2f3ee02b7cbc",
       "status": "diverged",
       "ahead_by": 8,
-      "behind_by": 334,
+      "behind_by": 338,
       "translator_change": true,
       "regression_test_change": true,
-      "workflow_noise": true
+      "workflow_noise": true,
+      "unrelated_files": [
+        "workflow/benchmark/documentation files"
+      ]
     },
     {
       "seed": 22,
+      "id": "runtime-call-static",
       "branch": "experiment-failure-seed/22-runtime-call-static",
       "head_sha": "9af10c71c21857e3a8fed1a4a4e1cc1bd14b48b2",
       "status": "diverged",
       "ahead_by": 37,
-      "behind_by": 334,
+      "behind_by": 338,
       "translator_change": true,
       "regression_test_change": true,
-      "workflow_noise": true
+      "workflow_noise": true,
+      "unrelated_files": [
+        "workflow/benchmark/documentation files"
+      ]
     },
     {
       "seed": 23,
+      "id": "runtime-call-by-reference",
       "branch": "experiment-failure-seed/23-runtime-call-by-reference",
       "head_sha": "72c1167b1734cbde9a562bdb84ba03671d4085f0",
       "status": "diverged",
       "ahead_by": 25,
-      "behind_by": 266,
+      "behind_by": 270,
       "translator_change": true,
       "regression_test_change": true,
-      "workflow_noise": true
+      "workflow_noise": true,
+      "unrelated_files": [
+        "workflow/benchmark/documentation files"
+      ]
     },
     {
       "seed": 24,
+      "id": "runtime-call-by-content",
       "branch": "experiment-failure-seed/24-runtime-call-by-content",
       "head_sha": "7362107d657ef268d4f3200107ba4d692c40ad32",
       "status": "diverged",
       "ahead_by": 24,
-      "behind_by": 263,
+      "behind_by": 267,
       "translator_change": true,
       "regression_test_change": true,
-      "workflow_noise": true
+      "workflow_noise": true,
+      "unrelated_files": [
+        "workflow/benchmark/documentation files"
+      ]
     },
     {
       "seed": 25,
+      "id": "runtime-linkage-using",
       "branch": "experiment-failure-seed/25-runtime-linkage-using",
       "head_sha": "44371acf2b45dcd857b919921eb4c05544490dde",
       "status": "diverged",
       "ahead_by": 24,
-      "behind_by": 263,
+      "behind_by": 267,
       "translator_change": true,
       "regression_test_change": true,
-      "workflow_noise": true
+      "workflow_noise": true,
+      "unrelated_files": [
+        "workflow/benchmark/documentation files"
+      ]
     },
     {
       "seed": 26,
+      "id": "runtime-file-open-modes",
       "branch": "experiment-failure-seed/26-runtime-file-open-modes",
       "head_sha": "8b35694bedf245a4d7adbc75b5e7cd18a6c23ce3",
       "status": "diverged",
       "ahead_by": 25,
-      "behind_by": 263,
+      "behind_by": 267,
       "translator_change": true,
       "regression_test_change": true,
-      "workflow_noise": true
+      "workflow_noise": true,
+      "unrelated_files": [
+        "workflow/benchmark/documentation files"
+      ]
     },
     {
       "seed": 27,
+      "id": "runtime-file-read-write",
       "branch": "experiment-failure-seed/27-runtime-file-read-write",
       "head_sha": "1583da344a41500d0e9f3c50ab9394ec199cad20",
       "status": "diverged",
       "ahead_by": 20,
-      "behind_by": 263,
+      "behind_by": 267,
       "translator_change": true,
       "regression_test_change": true,
-      "workflow_noise": true
+      "workflow_noise": true,
+      "unrelated_files": [
+        "workflow/benchmark/documentation files"
+      ]
     },
     {
       "seed": 28,
+      "id": "runtime-perform-control-flow",
       "branch": "experiment-failure-seed/28-runtime-perform-control-flow",
       "head_sha": "29fa42546937ce64e540a6c2265baa9754b885b2",
       "status": "diverged",
       "ahead_by": 19,
-      "behind_by": 263,
+      "behind_by": 267,
       "translator_change": true,
       "regression_test_change": true,
-      "workflow_noise": true
+      "workflow_noise": true,
+      "unrelated_files": [
+        "workflow/benchmark/documentation files"
+      ]
     },
     {
       "seed": 29,
+      "id": "runtime-go-to-depending",
       "branch": "experiment-failure-seed/29-runtime-go-to-depending",
       "head_sha": "ee8146920919bbfb44a24513cc7731d2808d8192",
       "status": "diverged",
       "ahead_by": 20,
-      "behind_by": 263,
+      "behind_by": 267,
       "translator_change": true,
       "regression_test_change": true,
-      "workflow_noise": true
+      "workflow_noise": true,
+      "unrelated_files": [
+        "workflow/benchmark/documentation files"
+      ]
     },
     {
       "seed": 30,
+      "id": "runtime-data-scope-initialization",
       "branch": "experiment-failure-seed/30-runtime-data-scope-initialization",
       "head_sha": "400bbb88a7eed15a5a4da90411afa0bf084f1905",
       "status": "diverged",
       "ahead_by": 30,
-      "behind_by": 257,
+      "behind_by": 261,
       "translator_change": true,
       "regression_test_change": true,
-      "workflow_noise": true
+      "workflow_noise": true,
+      "unrelated_files": [
+        "workflow/benchmark/documentation files"
+      ]
     }
   ],
   "previous_paired_pr_tournament": {
@@ -2613,7 +2891,7 @@
     "promotion": "manual; no merge is performed by this workflow",
     "note": "Official paired run 44731467437: baseline 263/500, candidate 261/500, 500/500 same IDs/source hashes, zero new passes and two regressions (exec84-2-03eae98697, nc243a-04e83cd675). Candidate-run oracle drift was diagnostic; ranking used the frozen main oracle. The apparent exec84 pass in the independent sharded run 44731467420 did not reproduce. PR #400 closed unmerged."
   },
-  "latest_main_run": 45891121727,
+  "latest_main_run": 46179199808,
   "experimental_reference": {
     "score": 258,
     "denominator": 500,
@@ -2646,16 +2924,21 @@
     "note": "Previous exact-SHA measurement of the same main and translator; superseded as the latest baseline by run 44800200895."
   },
   "pending_main_remeasurement": {
-    "status": "in_progress",
-    "target_sha": "5513b8d005dc4f24bc496f9690607b2e94d9dd6e",
-    "run": 45991488629,
-    "trigger": "push after PR #408 merge",
-    "baseline_job_id": 140480203886,
-    "skip": 500,
-    "target": 500,
+    "target_sha": "f3bcea96c6eaee446453b0f463839e75ea412d72",
+    "run": 46140063118,
+    "status": "completed",
+    "url": "https://github.com/orbitalronin94/cobol2py/actions/runs/46140063118",
+    "reason": "Primera re-medición push-triggered posterior al merge #407; después se repitió el mismo SHA en el schedule 46179199808.",
     "corpus": "X-COBOL v2",
     "archive_md5_expected": "cbd974caed72b0836777dc2305928ed3",
-    "note": "Run 45991488629 was automatically triggered by the PR #408 workflow merge. It is remeasuring exact main SHA 5513b8d005dc4f24bc496f9690607b2e94d9dd6e; baseline job is in progress. A manifest push with candidate_queue [407] will supersede this baseline-only run and execute the paired candidate comparison."
+    "skip": 500,
+    "target": 500,
+    "score": 267,
+    "denominator": 500,
+    "percent": 53.4,
+    "latest_repeat_run": 46179199808,
+    "latest_repeat_score": 266,
+    "note": "Run 46140063118 terminó con 267/500. La repetición del mismo SHA en 46179199808 obtuvo 266/500; mismos 500 IDs y hashes. Solo exec84-2-03eae98697 cambió de pass a timeout. El baseline vigente es el último run completo: 266/500."
   },
   "latest_infrastructure_merge": {
     "pr": 403,
@@ -2715,10 +2998,10 @@
     "pass_fail_status_changes": 0,
     "note": "Cross-run-only diagnostic: all 500 IDs and source hashes match, and both runs score 263/500, but 13 GnuCOBOL stdout fingerprints differ across independent executions. Two candidate output fingerprints differ on timeout-killed programs. These are not candidate gains/regressions; each paired tournament must rank against its own frozen main oracle."
   },
-  "latest_main_verified_exact_sha": false,
+  "latest_main_verified_exact_sha": true,
   "latest_30_seed_audit": {
-    "compared_against_main": "5513b8d005dc4f24bc496f9690607b2e94d9dd6e",
-    "current_main_sha": "5513b8d005dc4f24bc496f9690607b2e94d9dd6e",
+    "compared_against_main": "f3bcea96c6eaee446453b0f463839e75ea412d72",
+    "current_main_sha": "f3bcea96c6eaee446453b0f463839e75ea412d72",
     "total_manifest_branches": 30,
     "existing_branches": 30,
     "missing_branches": [],
@@ -2770,10 +3053,11 @@
         "head_sha": "37abd23b987b974db0ae06354136bc1fd004f0d5",
         "status": "diverged",
         "ahead_by": 4,
-        "behind_by": 219,
+        "behind_by": 221,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": false
+        "workflow_noise": false,
+        "unrelated_files": []
       },
       {
         "seed": 2,
@@ -2782,10 +3066,11 @@
         "head_sha": "4306becb6bde2247293f78f8a12fdf4ecedac3be",
         "status": "diverged",
         "ahead_by": 3,
-        "behind_by": 215,
+        "behind_by": 217,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": false
+        "workflow_noise": false,
+        "unrelated_files": []
       },
       {
         "seed": 3,
@@ -2794,10 +3079,11 @@
         "head_sha": "cb71da7c3aadc6af893231831124d39505aee78a",
         "status": "diverged",
         "ahead_by": 3,
-        "behind_by": 215,
+        "behind_by": 217,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": false
+        "workflow_noise": false,
+        "unrelated_files": []
       },
       {
         "seed": 4,
@@ -2806,10 +3092,11 @@
         "head_sha": "7d27fb7871fc9658bc268da00288512f45e0f22c",
         "status": "diverged",
         "ahead_by": 3,
-        "behind_by": 215,
+        "behind_by": 217,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": false
+        "workflow_noise": false,
+        "unrelated_files": []
       },
       {
         "seed": 5,
@@ -2818,10 +3105,11 @@
         "head_sha": "1186269c3d815ef91513d8afee3936a2ee8908f7",
         "status": "diverged",
         "ahead_by": 3,
-        "behind_by": 219,
+        "behind_by": 221,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": false
+        "workflow_noise": false,
+        "unrelated_files": []
       },
       {
         "seed": 6,
@@ -2830,10 +3118,11 @@
         "head_sha": "f884b1f2e33f341ea269e5d2a29aa88024b115c6",
         "status": "diverged",
         "ahead_by": 5,
-        "behind_by": 215,
+        "behind_by": 217,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": false
+        "workflow_noise": false,
+        "unrelated_files": []
       },
       {
         "seed": 7,
@@ -2842,10 +3131,11 @@
         "head_sha": "4861fcdf522bfe7358a718badf91fa978745dc9d",
         "status": "diverged",
         "ahead_by": 3,
-        "behind_by": 215,
+        "behind_by": 217,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": false
+        "workflow_noise": false,
+        "unrelated_files": []
       },
       {
         "seed": 8,
@@ -2854,10 +3144,11 @@
         "head_sha": "4444a957f2dd310a3d985faa2a4e4ea536da4c75",
         "status": "diverged",
         "ahead_by": 4,
-        "behind_by": 219,
+        "behind_by": 221,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": false
+        "workflow_noise": false,
+        "unrelated_files": []
       },
       {
         "seed": 9,
@@ -2866,10 +3157,11 @@
         "head_sha": "fcca7c8cbff82f2445adb56a4347cdfb1e1009bc",
         "status": "diverged",
         "ahead_by": 4,
-        "behind_by": 215,
+        "behind_by": 217,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": false
+        "workflow_noise": false,
+        "unrelated_files": []
       },
       {
         "seed": 10,
@@ -2878,10 +3170,11 @@
         "head_sha": "7aa52ae026349d076e4b04d0b160d658f95ac0e1",
         "status": "diverged",
         "ahead_by": 3,
-        "behind_by": 23,
+        "behind_by": 25,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": false
+        "workflow_noise": false,
+        "unrelated_files": []
       },
       {
         "seed": 11,
@@ -2890,10 +3183,14 @@
         "head_sha": "4b5b5799c034c114478684638265a1eb22d4d8db",
         "status": "diverged",
         "ahead_by": 3,
-        "behind_by": 696,
+        "behind_by": 698,
         "translator_change": false,
         "regression_test_change": false,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          ".github/workflows/external-cobol-corpus.yml",
+          "docs/ci-validation-probe.md"
+        ]
       },
       {
         "seed": 12,
@@ -2902,10 +3199,14 @@
         "head_sha": "5c7009b07939f50a81cf9f84189ce050e350bb8a",
         "status": "diverged",
         "ahead_by": 2,
-        "behind_by": 608,
+        "behind_by": 610,
         "translator_change": false,
         "regression_test_change": false,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          ".github/workflows/external-cobol-corpus.yml",
+          "docs/ci-validation-probe.md"
+        ]
       },
       {
         "seed": 13,
@@ -2914,10 +3215,14 @@
         "head_sha": "fa840f19225e9ed5dec40de0fec8059bc9b96eb3",
         "status": "diverged",
         "ahead_by": 2,
-        "behind_by": 604,
+        "behind_by": 606,
         "translator_change": false,
         "regression_test_change": false,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          ".github/workflows/external-cobol-corpus.yml",
+          "docs/ci-validation-probe.md"
+        ]
       },
       {
         "seed": 14,
@@ -2926,10 +3231,14 @@
         "head_sha": "764f875aa9f0787a47f5edcaaed1e5c61a24f353",
         "status": "diverged",
         "ahead_by": 2,
-        "behind_by": 603,
+        "behind_by": 605,
         "translator_change": false,
         "regression_test_change": false,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          ".github/workflows/external-cobol-corpus.yml",
+          "docs/ci-validation-probe.md"
+        ]
       },
       {
         "seed": 15,
@@ -2938,10 +3247,14 @@
         "head_sha": "10fca4d93508285814c6fbfca349aec34a305b94",
         "status": "diverged",
         "ahead_by": 2,
-        "behind_by": 601,
+        "behind_by": 603,
         "translator_change": false,
         "regression_test_change": false,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          ".github/workflows/external-cobol-corpus.yml",
+          "docs/ci-validation-probe.md"
+        ]
       },
       {
         "seed": 16,
@@ -2950,10 +3263,13 @@
         "head_sha": "fb3e6416709d37f229071dcfd7e1e272858dfa0a",
         "status": "diverged",
         "ahead_by": 394,
-        "behind_by": 599,
+        "behind_by": 601,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 17,
@@ -2962,10 +3278,13 @@
         "head_sha": "6515c1fbba6dc44981f6d3c2754c2e627df89dd2",
         "status": "diverged",
         "ahead_by": 66,
-        "behind_by": 549,
+        "behind_by": 551,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 18,
@@ -2974,10 +3293,13 @@
         "head_sha": "61d5029cf5a04f1cba1bc85855c3ba4d74ca8695",
         "status": "diverged",
         "ahead_by": 58,
-        "behind_by": 549,
+        "behind_by": 551,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 19,
@@ -2986,10 +3308,13 @@
         "head_sha": "21fcbbb1c4fb23d5529cb68140fe7a2aeffe1174",
         "status": "diverged",
         "ahead_by": 6,
-        "behind_by": 361,
+        "behind_by": 363,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 20,
@@ -2998,10 +3323,13 @@
         "head_sha": "a4af64d5c645e60789477f68259f174b948a2795",
         "status": "diverged",
         "ahead_by": 15,
-        "behind_by": 336,
+        "behind_by": 338,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 21,
@@ -3010,10 +3338,13 @@
         "head_sha": "8920282d5887afa03ddcc0030cda2f3ee02b7cbc",
         "status": "diverged",
         "ahead_by": 8,
-        "behind_by": 336,
+        "behind_by": 338,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 22,
@@ -3022,10 +3353,13 @@
         "head_sha": "9af10c71c21857e3a8fed1a4a4e1cc1bd14b48b2",
         "status": "diverged",
         "ahead_by": 37,
-        "behind_by": 336,
+        "behind_by": 338,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 23,
@@ -3034,10 +3368,13 @@
         "head_sha": "72c1167b1734cbde9a562bdb84ba03671d4085f0",
         "status": "diverged",
         "ahead_by": 25,
-        "behind_by": 268,
+        "behind_by": 270,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 24,
@@ -3046,10 +3383,13 @@
         "head_sha": "7362107d657ef268d4f3200107ba4d692c40ad32",
         "status": "diverged",
         "ahead_by": 24,
-        "behind_by": 265,
+        "behind_by": 267,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 25,
@@ -3058,10 +3398,13 @@
         "head_sha": "44371acf2b45dcd857b919921eb4c05544490dde",
         "status": "diverged",
         "ahead_by": 24,
-        "behind_by": 265,
+        "behind_by": 267,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 26,
@@ -3070,10 +3413,13 @@
         "head_sha": "8b35694bedf245a4d7adbc75b5e7cd18a6c23ce3",
         "status": "diverged",
         "ahead_by": 25,
-        "behind_by": 265,
+        "behind_by": 267,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 27,
@@ -3082,10 +3428,13 @@
         "head_sha": "1583da344a41500d0e9f3c50ab9394ec199cad20",
         "status": "diverged",
         "ahead_by": 20,
-        "behind_by": 265,
+        "behind_by": 267,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 28,
@@ -3094,10 +3443,13 @@
         "head_sha": "29fa42546937ce64e540a6c2265baa9754b885b2",
         "status": "diverged",
         "ahead_by": 19,
-        "behind_by": 265,
+        "behind_by": 267,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 29,
@@ -3106,10 +3458,13 @@
         "head_sha": "ee8146920919bbfb44a24513cc7731d2808d8192",
         "status": "diverged",
         "ahead_by": 20,
-        "behind_by": 265,
+        "behind_by": 267,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       },
       {
         "seed": 30,
@@ -3118,23 +3473,27 @@
         "head_sha": "400bbb88a7eed15a5a4da90411afa0bf084f1905",
         "status": "diverged",
         "ahead_by": 30,
-        "behind_by": 259,
+        "behind_by": 261,
         "translator_change": true,
         "regression_test_change": true,
-        "workflow_noise": true
+        "workflow_noise": true,
+        "unrelated_files": [
+          "workflow/benchmark/documentation files"
+        ]
       }
     ],
     "latest_comparison": {
-      "current_main_sha": "5513b8d005dc4f24bc496f9690607b2e94d9dd6e",
+      "current_main_sha": "f3bcea96c6eaee446453b0f463839e75ea412d72",
       "distinct_branch_heads": 30,
       "existing_branches": 30,
       "all_30_diverged": true,
       "ahead_only": 0
-    }
+    },
+    "audit_date": "2026-11-29"
   },
   "latest_30_seed_tournament_status": "blocked_not_started",
   "latest_30_seed_tournament_started": false,
-  "latest_30_seed_tournament_note": "2026-11-27: 30/30 manifest branches exist with 30 distinct heads; all are diverged against main 5513b8d005dc4f24bc496f9690607b2e94d9dd6e and none is ahead-only. Seeds 11–15 have no translator/tests; seeds 16–30 contain unrelated workflow/benchmark/documentation paths. No 30-seed run has been started.",
+  "latest_30_seed_tournament_note": "Auditoría nueva contra main f3bcea96 (2026-11-29): las 30 ramas del manifiesto existen y tienen heads distintos, pero las 30 están divergidas y 0 son ahead-only. Semillas 1–10 modifican solo traductor/tests, pero están obsoletas (25–221 commits detrás); 11–15 no cambian traductor ni tests y solo contienen workflows/documentación; 16–30 mezclan traductor/tests con workflows, benchmarks o documentación. Existe además la rama no manifestada experiment-failure-seed/10-syntax-evaluate-also. Readiness bloqueada; torneo no iniciado.",
   "latest_baseline_repeat_diagnostic": {
     "main_sha": "b26cc0335708dab99737cc902c1d96186fec9f94",
     "previous_run": 45056162017,
@@ -3233,7 +3592,7 @@
     },
     "note": "Runs 45812887898 and 45891121727 use the same exact main SHA cb1691258bde56901e0e4e3f124e8f79e96016d4, 500 IDs and source hashes. Score changed from 263 to 262 because rock-paper-scissors-ad6321acf1 changed with the GnuCOBOL reference. Nine reference fingerprints drifted. The four #407 gain IDs have stable reference fingerprints across both runs."
   },
-  "latest_main_baseline_artifact_run": 45891121727,
+  "latest_main_baseline_artifact_run": 46179199808,
   "latest_main_exact_remeasurement_2026_11_27": {
     "score": 262,
     "denominator": 500,
@@ -3273,7 +3632,7 @@
     "main_sha_at_audit": "cb1691258bde56901e0e4e3f124e8f79e96016d4",
     "main_head_at_audit": "cb1691258bde56901e0e4e3f124e8f79e96016d4"
   },
-  "latest_scheduled_run": 45891121727,
+  "latest_scheduled_run": 46179199808,
   "latest_scheduled_run_conclusion": "success",
   "latest_scheduled_run_candidate_count": 0,
   "latest_duplicate_shard_suppression_merge": {
@@ -3289,5 +3648,97 @@
     "unit_and_workflow_checks": "success",
     "smoke": "success",
     "note": "Adds main push remeasurement for translator changes and suppresses duplicate sharded runs on translator candidate PRs."
+  },
+  "latest_main_exact_remeasurement_2026_11_28": {
+    "score": 266,
+    "denominator": 500,
+    "percent": 53.2,
+    "source_run": 46179199808,
+    "source_sha": "f3bcea96c6eaee446453b0f463839e75ea412d72",
+    "baseline_sha": "f3bcea96c6eaee446453b0f463839e75ea412d72",
+    "current_main_sha": "f3bcea96c6eaee446453b0f463839e75ea412d72",
+    "base_ref": "main",
+    "kind": "current_main_verified_exact_after_INSPECT_promotion",
+    "corpus": "X-COBOL v2",
+    "dataset": "X-COBOL v2",
+    "dataset_url": "https://zenodo.org/records/14269462",
+    "skip": 500,
+    "target": 500,
+    "archive_md5_expected": "cbd974caed72b0836777dc2305928ed3",
+    "archive_md5_verified": true,
+    "sample_complete": true,
+    "unique_case_ids": 500,
+    "unique_source_hashes": 500,
+    "comparison": "exact stdout bytes and process return code against GnuCOBOL",
+    "reference_fingerprint_coverage": {
+      "complete_cases": 500,
+      "missing_cases": 0,
+      "missing_case_ids": []
+    },
+    "artifact_id": 15277204986,
+    "artifact_name": "pr-tournament-baseline-46179199808",
+    "workflow_run_conclusion": "success",
+    "baseline_job_conclusion": "success",
+    "previous_same_sha_run": 46140063118,
+    "previous_same_sha_score": 267,
+    "previous_same_sha_percent": 53.4,
+    "same_500_case_ids": true,
+    "same_500_source_hashes": true,
+    "source_hash_mismatches": 0,
+    "status_flip_case_ids": [
+      "exec84-2-03eae98697"
+    ],
+    "oracle_drift_count": 7,
+    "oracle_drift_case_ids": [
+      "cob-simpleinventory-6af451140a",
+      "collatz-6e335e6eda",
+      "date1-f31ce2734d",
+      "intrdate-0517c3d81c",
+      "pullydis-9e45af6c84",
+      "randombingo-e50339cc12",
+      "randomnumbers-d8fc7ee85b"
+    ],
+    "note": "Run 46179199808 terminó sobre el SHA exacto f3bcea96c6eaee446453b0f463839e75ea412d72: 266/500 (53,2%). Artefacto descargado e inspeccionado: 500 filas, 500 IDs únicos, 500 hashes de fuente, 500 fingerprints GnuCOBOL completos, X-COBOL v2 MD5 cbd974caed72b0836777dc2305928ed3 verificado, skip=500 y target=500. La repetición anterior del mismo SHA, run 46140063118, obtuvo 267/500; las 500 IDs y hashes coinciden. El único cambio de estado fue exec84-2-03eae98697, que pasó en 461400 y agotó el timeout de traducción en 461791. Siete fingerprints stdout frescas de GnuCOBOL variaron; se registran como deriva diagnóstica, no como cambios de fuente ni mejoras."
+  },
+  "latest_winner_promotion": {
+    "pr": 407,
+    "merged": true,
+    "base_sha": "2dcf47bf3376289aca011ea98b84aa4b52c3956c",
+    "head_sha": "f2b62539e5c66f88917773698354f97f289a987b",
+    "candidate_merge_ref": "e35d9c9e31c287a4dc4e579af114b514f1ee236c",
+    "merge_sha": "f3bcea96c6eaee446453b0f463839e75ea412d72",
+    "run": 46061895588,
+    "baseline_score": 263,
+    "candidate_score": 266,
+    "new_passes": 3,
+    "new_pass_case_ids": [
+      "nc122a-0a3c88dcdf",
+      "nc122a-531a96359c",
+      "nc2214-2-fdbb829806"
+    ],
+    "regressions": 0,
+    "regressed_case_ids": [],
+    "suite": "success",
+    "corpus": "X-COBOL v2",
+    "archive_md5": "cbd974caed72b0836777dc2305928ed3",
+    "skip": 500,
+    "target": 500,
+    "case_ids": 500,
+    "source_hashes": 500,
+    "oracle_drift_count": 9,
+    "oracle_drift_case_ids": [
+      "cob-simpleinventory-6af451140a",
+      "collatz-6e335e6eda",
+      "date1-f31ce2734d",
+      "intrdate-0517c3d81c",
+      "pullydis-9e45af6c84",
+      "randombingo-e50339cc12",
+      "randomnumbers-d8fc7ee85b",
+      "rock-paper-scissors-ad6321acf1",
+      "rolldice-08e3de1a0e"
+    ],
+    "candidate_translation_seconds": 300.694417,
+    "baseline_translation_seconds": 339.916215,
+    "promotion_decision": "merged_after_frozen_oracle_casewise_gate"
   }
 }
