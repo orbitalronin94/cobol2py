@@ -740,6 +740,13 @@ def split_paragraph_into_units(lines: list[tuple[int, str]]) -> list[tuple[int, 
             continue
         upper = text.upper().rstrip(".")
 
+        # SIZE ERROR phrases are standalone scope markers even when fixed-format
+        # records place them on a separate physical line without a period.
+        if upper in ("ON SIZE ERROR", "NOT ON SIZE ERROR"):
+            flush()
+            units.append((num, upper))
+            continue
+
         if re.match(r"^PERFORM(?:\s+WITH\s+TEST\s+(?:BEFORE|AFTER))?\s+(?:UNTIL|VARYING)\b", upper):
             flush()
             units.append((num, text.strip()))
@@ -4540,7 +4547,7 @@ def translate_statement(
         divisor, receiving_text = divide_into.groups()
         variable_map = variables or {}
         giving = re.fullmatch(
-            rf"(.+?)\s+GIVING\s+({DATA_REF_PATTERN})(?:\s+REMAINDER\s+({DATA_REF_PATTERN}))?(\s+ROUNDED)?",
+            rf"(.+?)\s+GIVING\s+({ARITHMETIC_DATA_REF_PATTERN})(?:\s+REMAINDER\s+({ARITHMETIC_DATA_REF_PATTERN}))?(\s+ROUNDED)?",
             receiving_text,
             re.IGNORECASE,
         )
@@ -4581,7 +4588,7 @@ def translate_statement(
             return return_lines
 
     divide_by = re.fullmatch(
-        rf"DIVIDE\s+(.+?)\s+BY\s+(.+?)\s+GIVING\s+({DATA_REF_PATTERN})(?:\s+REMAINDER\s+({DATA_REF_PATTERN}))?(?:\s+END-DIVIDE)?",
+        rf"DIVIDE\s+(.+?)\s+BY\s+(.+?)\s+GIVING\s+({ARITHMETIC_DATA_REF_PATTERN})(?:\s+REMAINDER\s+({ARITHMETIC_DATA_REF_PATTERN}))?(?:\s+END-DIVIDE)?",
         s,
         re.IGNORECASE,
     )
