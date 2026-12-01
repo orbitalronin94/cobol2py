@@ -412,7 +412,7 @@
       "branch_comparisons": [
         {
           "seed": 1,
-          "id": "syntax-condition-operators",
+          "id": "evaluate-alphanumeric-padding",
           "branch": "experiment-failure-seed/01-syntax-condition-operators",
           "head_sha": "37abd23b987b974db0ae06354136bc1fd004f0d5",
           "status": "diverged",
@@ -425,7 +425,7 @@
         },
         {
           "seed": 2,
-          "id": "syntax-abbreviated-relations",
+          "id": "exit-paragraph",
           "branch": "experiment-failure-seed/02-syntax-abbreviated-relations",
           "head_sha": "4306becb6bde2247293f78f8a12fdf4ecedac3be",
           "status": "diverged",
@@ -438,7 +438,7 @@
         },
         {
           "seed": 3,
-          "id": "syntax-multidimensional-subscripts",
+          "id": "exit-section",
           "branch": "experiment-failure-seed/03-syntax-multidimensional-subscripts",
           "head_sha": "cb71da7c3aadc6af893231831124d39505aee78a",
           "status": "diverged",
@@ -451,7 +451,7 @@
         },
         {
           "seed": 4,
-          "id": "syntax-reference-modification",
+          "id": "inspect-converting",
           "branch": "experiment-failure-seed/04-syntax-reference-modification",
           "head_sha": "7d27fb7871fc9658bc268da00288512f45e0f22c",
           "status": "diverged",
@@ -464,7 +464,7 @@
         },
         {
           "seed": 5,
-          "id": "syntax-inspect-before-after",
+          "id": "inspect-replacing-all",
           "branch": "experiment-failure-seed/05-syntax-inspect-before-after",
           "head_sha": "1186269c3d815ef91513d8afee3936a2ee8908f7",
           "status": "diverged",
@@ -477,7 +477,7 @@
         },
         {
           "seed": 6,
-          "id": "syntax-inspect-replacing",
+          "id": "is-numeric-alphanumeric-class",
           "branch": "experiment-failure-seed/06-syntax-inspect-replacing",
           "head_sha": "f884b1f2e33f341ea269e5d2a29aa88024b115c6",
           "status": "diverged",
@@ -490,7 +490,7 @@
         },
         {
           "seed": 7,
-          "id": "syntax-string-delimited",
+          "id": "string-delimited-all-literal",
           "branch": "experiment-failure-seed/07-syntax-string-delimited",
           "head_sha": "4861fcdf522bfe7358a718badf91fa978745dc9d",
           "status": "diverged",
@@ -503,7 +503,7 @@
         },
         {
           "seed": 8,
-          "id": "syntax-unstring-multiple-delimiters",
+          "id": "unstring-all-repeated-delimiters",
           "branch": "experiment-failure-seed/08-syntax-unstring-multiple-delimiters",
           "head_sha": "4444a957f2dd310a3d985faa2a4e4ea536da4c75",
           "status": "diverged",
@@ -516,7 +516,7 @@
         },
         {
           "seed": 9,
-          "id": "syntax-perform-inline",
+          "id": "unstring-multiple-delimiters",
           "branch": "experiment-failure-seed/09-syntax-perform-inline",
           "head_sha": "fcca7c8cbff82f2445adb56a4347cdfb1e1009bc",
           "status": "diverged",
@@ -1708,7 +1708,7 @@
     "branch_comparisons": [
       {
         "seed": 1,
-        "id": "syntax-condition-operators",
+        "id": "evaluate-alphanumeric-padding",
         "branch": "experiment-failure-seed/01-syntax-condition-operators",
         "head_sha": "37abd23b987b974db0ae06354136bc1fd004f0d5",
         "status": "diverged",
@@ -1721,7 +1721,7 @@
       },
       {
         "seed": 2,
-        "id": "syntax-abbreviated-relations",
+        "id": "exit-paragraph",
         "branch": "experiment-failure-seed/02-syntax-abbreviated-relations",
         "head_sha": "4306becb6bde2247293f78f8a12fdf4ecedac3be",
         "status": "diverged",
@@ -1734,7 +1734,7 @@
       },
       {
         "seed": 3,
-        "id": "syntax-multidimensional-subscripts",
+        "id": "exit-section",
         "branch": "experiment-failure-seed/03-syntax-multidimensional-subscripts",
         "head_sha": "cb71da7c3aadc6af893231831124d39505aee78a",
         "status": "diverged",
@@ -1747,7 +1747,7 @@
       },
       {
         "seed": 4,
-        "id": "syntax-reference-modification",
+        "id": "inspect-converting",
         "branch": "experiment-failure-seed/04-syntax-reference-modification",
         "head_sha": "7d27fb7871fc9658bc268da00288512f45e0f22c",
         "status": "diverged",
@@ -1760,7 +1760,7 @@
       },
       {
         "seed": 5,
-        "id": "syntax-inspect-before-after",
+        "id": "inspect-replacing-all",
         "branch": "experiment-failure-seed/05-syntax-inspect-before-after",
         "head_sha": "1186269c3d815ef91513d8afee3936a2ee8908f7",
         "status": "diverged",
@@ -1773,7 +1773,7 @@
       },
       {
         "seed": 6,
-        "id": "syntax-inspect-replacing",
+        "id": "is-numeric-alphanumeric-class",
         "branch": "experiment-failure-seed/06-syntax-inspect-replacing",
         "head_sha": "f884b1f2e33f341ea269e5d2a29aa88024b115c6",
         "status": "diverged",
@@ -1786,7 +1786,7 @@
       },
       {
         "seed": 7,
-        "id": "syntax-string-delimited",
+        "id": "string-delimited-all-literal",
         "branch": "experiment-failure-seed/07-syntax-string-delimited",
         "head_sha": "4861fcdf522bfe7358a718badf91fa978745dc9d",
         "status": "diverged",
@@ -1799,7 +1799,7 @@
       },
       {
         "seed": 8,
-        "id": "syntax-unstring-multiple-delimiters",
+        "id": "unstring-all-repeated-delimiters",
         "branch": "experiment-failure-seed/08-syntax-unstring-multiple-delimiters",
         "head_sha": "4444a957f2dd310a3d985faa2a4e4ea536da4c75",
         "status": "diverged",
@@ -1812,7 +1812,7 @@
       },
       {
         "seed": 9,
-        "id": "syntax-perform-inline",
+        "id": "unstring-multiple-delimiters",
         "branch": "experiment-failure-seed/09-syntax-perform-inline",
         "head_sha": "fcca7c8cbff82f2445adb56a4347cdfb1e1009bc",
         "status": "diverged",
@@ -2551,7 +2551,7 @@
   "branch_comparisons": [
     {
       "seed": 1,
-      "id": "syntax-condition-operators",
+      "id": "evaluate-alphanumeric-padding",
       "branch": "experiment-failure-seed/01-syntax-condition-operators",
       "head_sha": "37abd23b987b974db0ae06354136bc1fd004f0d5",
       "status": "diverged",
@@ -2564,7 +2564,7 @@
     },
     {
       "seed": 2,
-      "id": "syntax-abbreviated-relations",
+      "id": "exit-paragraph",
       "branch": "experiment-failure-seed/02-syntax-abbreviated-relations",
       "head_sha": "4306becb6bde2247293f78f8a12fdf4ecedac3be",
       "status": "diverged",
@@ -2577,7 +2577,7 @@
     },
     {
       "seed": 3,
-      "id": "syntax-multidimensional-subscripts",
+      "id": "exit-section",
       "branch": "experiment-failure-seed/03-syntax-multidimensional-subscripts",
       "head_sha": "cb71da7c3aadc6af893231831124d39505aee78a",
       "status": "diverged",
@@ -2590,7 +2590,7 @@
     },
     {
       "seed": 4,
-      "id": "syntax-reference-modification",
+      "id": "inspect-converting",
       "branch": "experiment-failure-seed/04-syntax-reference-modification",
       "head_sha": "7d27fb7871fc9658bc268da00288512f45e0f22c",
       "status": "diverged",
@@ -2603,7 +2603,7 @@
     },
     {
       "seed": 5,
-      "id": "syntax-inspect-before-after",
+      "id": "inspect-replacing-all",
       "branch": "experiment-failure-seed/05-syntax-inspect-before-after",
       "head_sha": "1186269c3d815ef91513d8afee3936a2ee8908f7",
       "status": "diverged",
@@ -2616,7 +2616,7 @@
     },
     {
       "seed": 6,
-      "id": "syntax-inspect-replacing",
+      "id": "is-numeric-alphanumeric-class",
       "branch": "experiment-failure-seed/06-syntax-inspect-replacing",
       "head_sha": "f884b1f2e33f341ea269e5d2a29aa88024b115c6",
       "status": "diverged",
@@ -2629,7 +2629,7 @@
     },
     {
       "seed": 7,
-      "id": "syntax-string-delimited",
+      "id": "string-delimited-all-literal",
       "branch": "experiment-failure-seed/07-syntax-string-delimited",
       "head_sha": "4861fcdf522bfe7358a718badf91fa978745dc9d",
       "status": "diverged",
@@ -2642,7 +2642,7 @@
     },
     {
       "seed": 8,
-      "id": "syntax-unstring-multiple-delimiters",
+      "id": "unstring-all-repeated-delimiters",
       "branch": "experiment-failure-seed/08-syntax-unstring-multiple-delimiters",
       "head_sha": "4444a957f2dd310a3d985faa2a4e4ea536da4c75",
       "status": "diverged",
@@ -2655,7 +2655,7 @@
     },
     {
       "seed": 9,
-      "id": "syntax-perform-inline",
+      "id": "unstring-multiple-delimiters",
       "branch": "experiment-failure-seed/09-syntax-perform-inline",
       "head_sha": "fcca7c8cbff82f2445adb56a4347cdfb1e1009bc",
       "status": "diverged",
@@ -3205,7 +3205,7 @@
     "branch_comparisons": [
       {
         "seed": 1,
-        "id": "syntax-condition-operators",
+        "id": "evaluate-alphanumeric-padding",
         "branch": "experiment-failure-seed/01-syntax-condition-operators",
         "head_sha": "37abd23b987b974db0ae06354136bc1fd004f0d5",
         "status": "diverged",
@@ -3218,7 +3218,7 @@
       },
       {
         "seed": 2,
-        "id": "syntax-abbreviated-relations",
+        "id": "exit-paragraph",
         "branch": "experiment-failure-seed/02-syntax-abbreviated-relations",
         "head_sha": "4306becb6bde2247293f78f8a12fdf4ecedac3be",
         "status": "diverged",
@@ -3231,7 +3231,7 @@
       },
       {
         "seed": 3,
-        "id": "syntax-multidimensional-subscripts",
+        "id": "exit-section",
         "branch": "experiment-failure-seed/03-syntax-multidimensional-subscripts",
         "head_sha": "cb71da7c3aadc6af893231831124d39505aee78a",
         "status": "diverged",
@@ -3244,7 +3244,7 @@
       },
       {
         "seed": 4,
-        "id": "syntax-reference-modification",
+        "id": "inspect-converting",
         "branch": "experiment-failure-seed/04-syntax-reference-modification",
         "head_sha": "7d27fb7871fc9658bc268da00288512f45e0f22c",
         "status": "diverged",
@@ -3257,7 +3257,7 @@
       },
       {
         "seed": 5,
-        "id": "syntax-inspect-before-after",
+        "id": "inspect-replacing-all",
         "branch": "experiment-failure-seed/05-syntax-inspect-before-after",
         "head_sha": "1186269c3d815ef91513d8afee3936a2ee8908f7",
         "status": "diverged",
@@ -3270,7 +3270,7 @@
       },
       {
         "seed": 6,
-        "id": "syntax-inspect-replacing",
+        "id": "is-numeric-alphanumeric-class",
         "branch": "experiment-failure-seed/06-syntax-inspect-replacing",
         "head_sha": "f884b1f2e33f341ea269e5d2a29aa88024b115c6",
         "status": "diverged",
@@ -3283,7 +3283,7 @@
       },
       {
         "seed": 7,
-        "id": "syntax-string-delimited",
+        "id": "string-delimited-all-literal",
         "branch": "experiment-failure-seed/07-syntax-string-delimited",
         "head_sha": "4861fcdf522bfe7358a718badf91fa978745dc9d",
         "status": "diverged",
@@ -3296,7 +3296,7 @@
       },
       {
         "seed": 8,
-        "id": "syntax-unstring-multiple-delimiters",
+        "id": "unstring-all-repeated-delimiters",
         "branch": "experiment-failure-seed/08-syntax-unstring-multiple-delimiters",
         "head_sha": "4444a957f2dd310a3d985faa2a4e4ea536da4c75",
         "status": "diverged",
@@ -3309,7 +3309,7 @@
       },
       {
         "seed": 9,
-        "id": "syntax-perform-inline",
+        "id": "unstring-multiple-delimiters",
         "branch": "experiment-failure-seed/09-syntax-perform-inline",
         "head_sha": "fcca7c8cbff82f2445adb56a4347cdfb1e1009bc",
         "status": "diverged",
