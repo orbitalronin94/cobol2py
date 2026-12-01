@@ -46,6 +46,13 @@ jobs:
           assert len({item["branch"] for item in manifest["candidates"]}) == 30, "Duplicate branch"
           if manifest.get("readiness", {}).get("status") != "ready":
               raise SystemExit("Tournament blocked: candidate branches must be rebuilt and audited before dispatch")
+          alignment = manifest.get("readiness", {}).get("hypothesis_alignment", {})
+          if alignment.get("status") != "ready":
+              raise SystemExit("Tournament blocked: all 30 branch implementations must be audited against their manifest hypotheses")
+          if alignment.get("unverified_seeds") or alignment.get("duplicate_seeds"):
+              raise SystemExit("Tournament blocked: unverified or duplicate seed hypotheses remain")
+          if len(alignment.get("verified_seeds", [])) != 30:
+              raise SystemExit("Tournament blocked: hypothesis alignment must cover all 30 seeds")
           PY
           candidates='[]'
           candidate_shas='[]'
