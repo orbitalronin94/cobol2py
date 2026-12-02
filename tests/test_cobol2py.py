@@ -4927,3 +4927,47 @@ MAIN.
             source = template.replace("VALUE 4.", f"VALUE {value}.")
             output, generated = self._run_program(source)
             self.assertEqual(output, expected + "\n", generated)
+
+
+    def test_when_not_alphanumeric_literal_uses_cobol_space_padding(self):
+        source = """IDENTIFICATION DIVISION.
+PROGRAM-ID. EVALNOTPAD.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 WS-A PIC X(3) VALUE "A".
+01 WS-OUT PIC X VALUE SPACE.
+PROCEDURE DIVISION.
+MAIN.
+    EVALUATE WS-A
+        WHEN NOT "A"
+            MOVE "Y" TO WS-OUT
+        WHEN OTHER
+            MOVE "N" TO WS-OUT
+    END-EVALUATE.
+    DISPLAY WS-OUT.
+    GOBACK.
+"""
+        output, generated = self._run_program(source)
+        self.assertEqual(output, "N\\n", generated)
+
+    def test_when_not_alphanumeric_identifier_pads_to_longer_pic(self):
+        source = """IDENTIFICATION DIVISION.
+PROGRAM-ID. EVALNOTPAD2.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 WS-A PIC X(3) VALUE "ABC".
+01 WS-B PIC X(5) VALUE "ABC".
+01 WS-OUT PIC X VALUE SPACE.
+PROCEDURE DIVISION.
+MAIN.
+    EVALUATE WS-A
+        WHEN NOT WS-B
+            MOVE "Y" TO WS-OUT
+        WHEN OTHER
+            MOVE "N" TO WS-OUT
+    END-EVALUATE.
+    DISPLAY WS-OUT.
+    GOBACK.
+"""
+        output, generated = self._run_program(source)
+        self.assertEqual(output, "N\\n", generated)
