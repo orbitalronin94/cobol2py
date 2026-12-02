@@ -4948,7 +4948,7 @@ MAIN.
     GOBACK.
 """
         output, generated = self._run_program(source)
-        self.assertEqual(output, "N\\n", generated)
+        self.assertEqual(output, "N\n", generated)
 
     def test_when_not_alphanumeric_identifier_pads_to_longer_pic(self):
         source = """IDENTIFICATION DIVISION.
@@ -4970,4 +4970,4 @@ MAIN.
     GOBACK.
 """
         output, generated = self._run_program(source)
-        self.assertEqual(output, "N\\n", generated)
+        self.assertEqual(output, "N\n", generated)
