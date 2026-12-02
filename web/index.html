@@ -5008,13 +5008,58 @@ def translate_nodes(
                             condition = translate_condition(choice, variables, condition_names)
                             if subject.upper() == "FALSE":
                                 condition = f"not ({condition})"
+                    elif re.match(r"^NOT\s+", choice, re.IGNORECASE):
+                        # In a single-subject EVALUATE, WHEN NOT identifier/literal
+                        # is an inequality selection object, not Python's infix
+                        # "subject not operand" syntax. Relational and range forms
+                        # negate the complete positive selection.
+                        negated_choice = re.sub(
+                            r"^NOT\s+", "", choice, count=1, flags=re.IGNORECASE
+                        ).strip()
+                        if not negated_choice:
+                            condition = "False"
+                        elif re.search(r"\s+(?:THRU|THROUGH)\s+", negated_choice, re.IGNORECASE):
+                            low, high = re.split(
+                                r"\s+(?:THRU|THROUGH)\s+",
+                                negated_choice,
+                                maxsplit=1,
+                                flags=re.IGNORECASE,
+                            )
+                            positive_condition = (
+                                f"{temp_name} >= {translate_expr(low, variables)} "
+                                f"and {temp_name} <= {translate_expr(high, variables)}"
+                            )
+                            condition = f"not ({positive_condition})"
+                        elif re.match(
+                            r"^(?:IS\b|EQUAL\b|GREATER\b|LESS\b|[<>=])",
+                            negated_choice,
+                            re.IGNORECASE,
+                        ):
+                            placeholder = f"COBOL-EVALUATE-{node.line}"
+                            positive_condition = translate_condition(
+                                f"{placeholder} {negated_choice}", variables, condition_names
+                            )
+                            placeholder_name = normalize_name(placeholder)
+                            positive_condition = rewrite_outside_literals(
+                                positive_condition,
+                                lambda chunk: re.sub(
+                                    rf"\b{re.escape(placeholder_name)}\b",
+                                    temp_name,
+                                    chunk,
+                                ),
+                            )
+                            condition = f"not ({positive_condition})"
+                        else:
+                            condition = (
+                                f"{temp_name} != {translate_expr(negated_choice, variables)}"
+                            )
                     elif re.search(r"\s+(?:THRU|THROUGH)\s+", choice, re.IGNORECASE):
                         low, high = re.split(r"\s+(?:THRU|THROUGH)\s+", choice, maxsplit=1, flags=re.IGNORECASE)
                         condition = (
                             f"{temp_name} >= {translate_expr(low, variables)} "
                             f"and {temp_name} <= {translate_expr(high, variables)}"
                         )
-                    elif re.match(r"^(?:IS\b|NOT\b|EQUAL\b|GREATER\b|LESS\b|[<>=])", choice, re.IGNORECASE):
+                    elif re.match(r"^(?:IS\b|EQUAL\b|GREATER\b|LESS\b|[<>=])", choice, re.IGNORECASE):
                         # EVALUATE subject WHEN supports relational selection
                         # objects such as WHEN IS GREATER THAN 5. Translate the
                         # full relation, using a COBOL-safe placeholder for the
