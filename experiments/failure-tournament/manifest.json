@@ -240,10 +240,10 @@
     }
   ],
   "latest_main_remeasurement": {
-    "score": 266,
+    "score": 267,
     "denominator": 500,
-    "percent": 53.2,
-    "source_run": 46543929475,
+    "percent": 53.4,
+    "source_run": 46849819210,
     "source_sha": "d1a0d26a995a38f18d25dfc210abd1171d33a390",
     "baseline_sha": "d1a0d26a995a38f18d25dfc210abd1171d33a390",
     "current_main_sha": "d1a0d26a995a38f18d25dfc210abd1171d33a390",
@@ -265,16 +265,18 @@
       "missing_cases": 0,
       "missing_case_ids": []
     },
-    "artifact_id": 15438958196,
-    "artifact_name": "pr-tournament-baseline-46543929475",
+    "artifact_id": 15590905411,
+    "artifact_name": "pr-tournament-baseline-46849819210",
     "workflow_run_conclusion": "success",
     "baseline_job_conclusion": "success",
-    "previous_same_sha_run": 46411945321,
+    "previous_same_sha_run": 46543929475,
     "previous_same_sha_score": 266,
     "same_500_case_ids": true,
     "same_500_source_hashes": true,
     "source_hash_mismatches": 0,
-    "status_flip_case_ids": [],
+    "status_flip_case_ids": [
+      "rock-paper-scissors-ad6321acf1"
+    ],
     "oracle_drift_count": 13,
     "oracle_drift_case_ids": [
       "progcob17-6100f77c6a",
@@ -291,7 +293,7 @@
       "progcob03-dd6c82c5dc",
       "date1-f31ce2734d"
     ],
-    "note": "Run 46543929475 completó los 500 casos sobre main SHA d1a0d26: 266/500 (53,2%). El artefacto tiene 500 filas, IDs y hashes de fuente únicos, 500 fingerprints GnuCOBOL completas y checksum X-COBOL v2 verificado. Comparado con el baseline del run 46411945321 sobre el mismo SHA, coinciden los 500 IDs y source hashes; 13 fingerprints frescas variaron, pero no cambió ningún estado pass/fail. El run fue baseline-only: cero candidatos y ningún torneo de 30 semillas."
+    "note": "Run 46849819210 terminó sobre el SHA exacto d1a0d26a995a38f18d25dfc210abd1171d33a390: 267/500 (53,4%). Artefacto descargado e inspeccionado: 500 filas, 500 IDs y hashes de fuente, checksum X-COBOL v2 verificado, skip=500 y target=500. Comparado con el run 46543929475 del mismo SHA, coinciden los 500 IDs y source hashes; variaron 13 fingerprints GnuCOBOL. El único cambio pass/fail fue rock-paper-scissors-ad6321acf1, que pasó porque la salida GnuCOBOL fresca coincidió esta vez con la salida candidata; es deriva no determinista del programa, no una mejora del traductor. Ejecución baseline-only, cero candidatas y ningún ganador."
   },
   "last_tournament_attempt": {
     "run": 42272058313,
@@ -318,8 +320,8 @@
   "readiness": {
     "status": "blocked",
     "reasons": [
-      "Baseline actual de main: run 46543929475, SHA d1a0d26a995a38f18d25dfc210abd1171d33a390, 266/500 (53,2%). Artefacto descargado y verificado: X-COBOL v2 MD5 cbd974caed72b0836777dc2305928ed3, skip=500, target=500, 500 filas, 500 IDs, 500 source hashes y 500 fingerprints GnuCOBOL; comparación exacta de stdout bytes y código de retorno.",
-      "Récord histórico separado: main histórico 257/500 en run 42268813592; 258/500 en run 42266714599 fue experimental y no se atribuye a main.",
+      "Baseline exacto más reciente de main: run 46849819210, SHA d1a0d26a995a38f18d25dfc210abd1171d33a390, 267/500 (53,4%). X-COBOL v2 MD5 cbd974caed72b0836777dc2305928ed3, skip=500, target=500, 500 IDs, 500 hashes de fuente y fingerprints completas.",
+      "Comparación entre los runs 46543929475 (266/500) y 46849819210 (267/500) sobre el mismo SHA: coinciden los 500 IDs y source hashes; 13 fingerprints GnuCOBOL variaron y el único cambio pass/fail fue rock-paper-scissors-ad6321acf1, que pasó al coincidir la salida GnuCOBOL fresca con la salida candidata. Es deriva de salida no determinista, no una mejora del traductor. Para futuras candidatas se congela el oráculo del run 46849819210.",
       "PR #407 INSPECT sigue siendo la única promoción de traductor válida en esta secuencia: 263/500 → 266/500, +3 casos y cero regresiones; ganancias nc122a-0a3c88dcdf, nc122a-531a96359c y nc2214-2-fdbb829806.",
       "PR #415 DIVIDE fixed-format se cerró sin merge. Comparación congelada del run 46411945321: main 266/500, candidata 265/500, 0 ganancias y 1 regresión (exec84-2-03eae98697). La deriva de 9 fingerprints frescas fue diagnóstica y no cambió el oráculo congelado. Los reproduceres nc203a-dc7f80e633 y nc172a-3a5109e496 siguen terminando con retorno 1 frente a GnuCOBOL 0.",
       "Repetición exacta del main SHA d1a0d26: run 46543929475 obtuvo 266/500. Comparado con el baseline completo del run 46411945321, los 500 IDs y source hashes coinciden; 13 fingerprints GnuCOBOL frescas variaron, pero ningún estado pass/fail cambió. El oráculo de cada ejecución permanece congelado y no se mezclan fingerprints.",
@@ -329,7 +331,7 @@
       "La cohorte massive-16 PR #316 continúa abierta, pero su último run conocido (41703859577, 2026-11-03) fue solo tests; su manifiesto conserva resultados históricos de 500 casos sin comparación emparejada. No se repite la cohorte ni se duplica su familia INSPECT REPLACING.",
       "Siguiente hipótesis: instrumentar el fallo de ejecución de nc203a y nc172a (stdout vacío, returncode 1) para capturar la excepción real del Python generado; no volver a ampliar la gramática DIVIDE hasta tener un reproducer local que iguale GnuCOBOL."
     ],
-    "audit_date": "2026-12-01",
+    "audit_date": "2026-12-02",
     "audit_main_sha": "d1a0d26a995a38f18d25dfc210abd1171d33a390",
     "candidate_branch_refs": 30,
     "candidate_branches_diverged": 30,
@@ -1026,19 +1028,19 @@
   },
   "current_baseline": {
     "kind": "current_main_measurement",
-    "source_run": 46543929475,
+    "source_run": 46849819210,
     "source_sha": "d1a0d26a995a38f18d25dfc210abd1171d33a390",
-    "score": 266,
+    "score": 267,
     "denominator": 500,
-    "percent": 53.2,
+    "percent": 53.4,
     "corpus": "X-COBOL v2",
     "archive_md5": "cbd974caed72b0836777dc2305928ed3",
     "skip": 500,
     "target": 500,
     "comparison": "exact stdout bytes and process return code by case ID",
     "complete": true,
-    "artifact_id": 15438958196,
-    "artifact_name": "pr-tournament-baseline-46543929475",
+    "artifact_id": 15590905411,
+    "artifact_name": "pr-tournament-baseline-46849819210",
     "unique_case_ids": 500,
     "unique_source_hashes": 500,
     "reference_fingerprint_coverage": {
@@ -1046,7 +1048,7 @@
       "missing_cases": 0,
       "missing_case_ids": []
     },
-    "previous_same_sha_run": 46411945321,
+    "previous_same_sha_run": 46543929475,
     "previous_same_sha_score": 266,
     "source_hash_mismatches": 0,
     "oracle_drift_count": 13,
@@ -1065,13 +1067,16 @@
       "progcob03-dd6c82c5dc",
       "date1-f31ce2734d"
     ],
-    "status_flip_case_ids": [],
+    "status_flip_case_ids": [
+      "rock-paper-scissors-ad6321acf1"
+    ],
     "candidate_count": 0,
     "archive_md5_verified": true,
     "sample_complete": true,
     "tested": 500,
-    "passed": 266,
-    "failed": 234
+    "passed": 267,
+    "failed": 233,
+    "current_main_sha": "d1a0d26a995a38f18d25dfc210abd1171d33a390"
   },
   "additional_candidate_evaluations": {
     "inspect_characters": {
@@ -2168,7 +2173,7 @@
     "next_expected_run_utc": "2026-11-24T11:30:00Z",
     "contract": "Freeze current main and all 500 per-ID GnuCOBOL stdout SHA-256/length/return-code fingerprints; compare candidate source SHA, stdout bytes and return code on the exact same 500 IDs and archive checksum; require >=1 new pass and zero regressions.",
     "note": "Scheduled/push runs discover only manifest-approved PR numbers from current_main_pr_tournament.candidate_queue; they never sweep all open PRs. This avoids duplicating legacy 16-candidate hypotheses and stale PRs. PR events and explicit workflow_dispatch candidate_prs remain scoped to the requested PR.",
-    "last_schedule_check_utc": "2026-12-01T00:17:11Z",
+    "last_schedule_check_utc": "2026-12-02T09:19:23Z",
     "last_scheduled_run_found": true,
     "latest_candidate_evaluation": {
       "pr": 407,
@@ -2412,14 +2417,14 @@
     "latest_push_run_conclusion": "success",
     "latest_push_run_candidate_count": 0,
     "latest_schedule_result": {
-      "run": 46543929475,
-      "url": "https://github.com/orbitalronin94/cobol2py/actions/runs/46543929475",
+      "run": 46849819210,
+      "url": "https://github.com/orbitalronin94/cobol2py/actions/runs/46849819210",
       "baseline_sha": "d1a0d26a995a38f18d25dfc210abd1171d33a390",
-      "baseline_score": 266,
+      "baseline_score": 267,
       "baseline_tested": 500,
       "candidate_count": 0,
-      "summary_artifact_id": 15437839643,
-      "summary_artifact_name": "pr-tournament-final-46543929475",
+      "summary_artifact_id": 15590516283,
+      "summary_artifact_name": "pr-tournament-final-46849819210",
       "conclusion": "success",
       "winner": null,
       "promotion": "none; baseline-only run"
@@ -2556,7 +2561,7 @@
     "decision": "eligible_and_merged",
     "note": "Candidate report raw score 267 uses fresh GnuCOBOL references. Frozen-main casewise score is 266/500 versus 263/500, with exactly three new passes and zero regressions."
   },
-  "latest_main_holdout_run": 46543929475,
+  "latest_main_holdout_run": 46849819210,
   "branch_comparisons": [
     {
       "seed": 1,
@@ -3057,7 +3062,7 @@
     "promotion": "manual; no merge is performed by this workflow",
     "note": "Official paired run 44731467437: baseline 263/500, candidate 261/500, 500/500 same IDs/source hashes, zero new passes and two regressions (exec84-2-03eae98697, nc243a-04e83cd675). Candidate-run oracle drift was diagnostic; ranking used the frozen main oracle. The apparent exec84 pass in the independent sharded run 44731467420 did not reproduce. PR #400 closed unmerged."
   },
-  "latest_main_run": 46543929475,
+  "latest_main_run": 46849819210,
   "experimental_reference": {
     "score": 258,
     "denominator": 500,
@@ -3758,7 +3763,7 @@
     },
     "note": "Runs 45812887898 and 45891121727 use the same exact main SHA cb1691258bde56901e0e4e3f124e8f79e96016d4, 500 IDs and source hashes. Score changed from 263 to 262 because rock-paper-scissors-ad6321acf1 changed with the GnuCOBOL reference. Nine reference fingerprints drifted. The four #407 gain IDs have stable reference fingerprints across both runs."
   },
-  "latest_main_baseline_artifact_run": 46543929475,
+  "latest_main_baseline_artifact_run": 46849819210,
   "latest_main_exact_remeasurement_2026_11_27": {
     "score": 262,
     "denominator": 500,
@@ -3798,7 +3803,7 @@
     "main_sha_at_audit": "cb1691258bde56901e0e4e3f124e8f79e96016d4",
     "main_head_at_audit": "cb1691258bde56901e0e4e3f124e8f79e96016d4"
   },
-  "latest_scheduled_run": 46543929475,
+  "latest_scheduled_run": 46849819210,
   "latest_scheduled_run_conclusion": "success",
   "latest_scheduled_run_candidate_count": 0,
   "latest_duplicate_shard_suppression_merge": {
