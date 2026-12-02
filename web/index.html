@@ -5050,9 +5050,35 @@ def translate_nodes(
                             )
                             condition = f"not ({positive_condition})"
                         else:
-                            condition = (
-                                f"{temp_name} != {translate_expr(negated_choice, variables)}"
+                            choice_value = decode_cobol_quoted_literal(negated_choice)
+                            negated_base = re.match(r"[A-Za-z][A-Za-z0-9-]*", negated_choice)
+                            negated_var = (
+                                (variables or {}).get(negated_base.group(0).upper())
+                                if negated_base else None
                             )
+                            negated_width = (
+                                pic_character_count(negated_var.pic)
+                                if negated_var and negated_var.pic
+                                and any(ch in negated_var.pic.upper() for ch in ("X", "A"))
+                                else 0
+                            )
+                            if subject_width and choice_value is not None:
+                                width = max(subject_width, len(choice_value))
+                                condition = (
+                                    f"str({temp_name}).ljust({width}) "
+                                    f"!= {choice_value.ljust(width)!r}"
+                                )
+                            elif subject_width and negated_width:
+                                width = max(subject_width, negated_width)
+                                negated_expr = translate_expr(negated_choice, variables)
+                                condition = (
+                                    f"str({temp_name}).ljust({width}) "
+                                    f"!= str({negated_expr}).ljust({width})"
+                                )
+                            else:
+                                condition = (
+                                    f"{temp_name} != {translate_expr(negated_choice, variables)}"
+                                )
                     elif re.search(r"\s+(?:THRU|THROUGH)\s+", choice, re.IGNORECASE):
                         low, high = re.split(r"\s+(?:THRU|THROUGH)\s+", choice, maxsplit=1, flags=re.IGNORECASE)
                         condition = (
