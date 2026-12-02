@@ -4839,3 +4839,91 @@ class InspectRuntimeEmissionPerformanceTests(unittest.TestCase):
         entrypoint = generated.index('if __name__ == "__main__":')
         self.assertLess(helper, entrypoint)
         compile(generated, "<inspect-runtime>", "exec")
+
+
+class EvaluateNotSelectionRegressionTests(unittest.TestCase):
+    def _run_program(self, source):
+        from contextlib import redirect_stdout
+        from io import StringIO
+
+        generated = cobol2py.emit_python(
+            cobol2py.parse_cobol(source, source_format="free")
+        )
+        compile(generated, "<evaluate-not-selection>", "exec")
+        namespace = {"__name__": "generated_test"}
+        exec(generated, namespace)
+        output = StringIO()
+        with redirect_stdout(output):
+            try:
+                namespace["main"]()
+            except SystemExit as exc:
+                self.assertIn(exc.code, (None, 0))
+        return output.getvalue(), generated
+
+    def test_when_not_identifier_is_a_valid_inequality_selection(self):
+        template = """IDENTIFICATION DIVISION.
+PROGRAM-ID. EVALNOT.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 WS-A PIC 9 VALUE 1.
+01 WS-B PIC 9 VALUE 2.
+01 WS-OUT PIC X VALUE SPACE.
+PROCEDURE DIVISION.
+MAIN.
+    EVALUATE WS-A
+        WHEN NOT WS-B
+            MOVE "Y" TO WS-OUT
+        WHEN OTHER
+            MOVE "N" TO WS-OUT
+    END-EVALUATE.
+    DISPLAY WS-OUT.
+    GOBACK.
+"""
+        for other_value, expected in ((2, "Y"), (1, "N")):
+            source = template.replace("VALUE 2.", f"VALUE {other_value}.")
+            output, generated = self._run_program(source)
+            self.assertEqual(output, expected + "\\n", generated)
+
+    def test_when_not_relational_selection_negates_the_full_relation(self):
+        source = """IDENTIFICATION DIVISION.
+PROGRAM-ID. EVALNOTREL.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 WS-A PIC 9 VALUE 3.
+01 WS-OUT PIC X VALUE SPACE.
+PROCEDURE DIVISION.
+MAIN.
+    EVALUATE WS-A
+        WHEN NOT IS GREATER THAN 5
+            MOVE "Y" TO WS-OUT
+        WHEN OTHER
+            MOVE "N" TO WS-OUT
+    END-EVALUATE.
+    DISPLAY WS-OUT.
+    GOBACK.
+"""
+        output, generated = self._run_program(source)
+        self.assertEqual(output, "Y\\n", generated)
+
+    def test_when_not_thru_selection_negates_the_complete_range(self):
+        template = """IDENTIFICATION DIVISION.
+PROGRAM-ID. EVALNOTTHRU.
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+01 WS-A PIC 9 VALUE 4.
+01 WS-OUT PIC X VALUE SPACE.
+PROCEDURE DIVISION.
+MAIN.
+    EVALUATE WS-A
+        WHEN NOT 1 THRU 3
+            MOVE "Y" TO WS-OUT
+        WHEN OTHER
+            MOVE "N" TO WS-OUT
+    END-EVALUATE.
+    DISPLAY WS-OUT.
+    GOBACK.
+"""
+        for value, expected in ((4, "Y"), (2, "N")):
+            source = template.replace("VALUE 4.", f"VALUE {value}.")
+            output, generated = self._run_program(source)
+            self.assertEqual(output, expected + "\\n", generated)
