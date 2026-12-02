@@ -1,3 +1,14 @@
+## 2026-12-02 — baseline actualizado; deriva no determinista identificada
+
+- **Última medición exacta de main:** [run 46849819210](https://github.com/orbitalronin94/cobol2py/actions/runs/46849819210), SHA `d1a0d26a995a38f18d25dfc210abd1171d33a390`, **267/500 (53,4%)**. El artefacto `pr-tournament-baseline-46849819210` contiene 500 filas, 500 IDs y hashes de fuente, 500 fingerprints GnuCOBOL, checksum X-COBOL v2 MD5 `cbd974caed72b0836777dc2305928ed3` verificado, `skip=500`, `target=500`. La comparación es exacta por stdout bytes y código de retorno.
+- **No es una mejora del traductor:** la ejecución anterior del mismo SHA, [run 46543929475](https://github.com/orbitalronin94/cobol2py/actions/runs/46543929475), obtuvo 266/500. Los 500 IDs y hashes de fuente coinciden; variaron 13 fingerprints GnuCOBOL. El único cambio pass/fail fue `rock-paper-scissors-ad6321acf1`: la salida GnuCOBOL de la nueva ejecución coincidió con la salida candidata, por lo que pasó. Es variación no determinista del programa/oráculo, no un parche ni una ganancia reproducible. Se congela el oráculo del run 46849819210 para futuras comparaciones.
+- El run 46849819210 fue **baseline-only**: cero candidatas, ningún ganador y ninguna promoción. El resumen final está en el artefacto `pr-tournament-final-46849819210`.
+- **Auditoría fresca de las 30 ramas contra d1a0d26:** 30/30 refs existen y todas están divergidas; 0/30 son ahead-only. Seeds 1–10 contienen únicamente cambios de traductor/tests pero siguen obsoletas; seeds 11–15 no tienen cambios de traductor/tests (solo workflow/documentación); seeds 16–30 mezclan cambios funcionales con workflows/benchmarks/docs. El workflow de 30 semillas permanece manual y bloqueado por readiness; no se ha despachado.
+- **PR #416:** se corrigió el test de manifiesto que leía `current_main_sha` desde `current_baseline` sin que ese campo existiera. El manifiesto ahora guarda ese campo y refleja el run 46849819210; los checks deben repetirse antes de considerar merge.
+- La cohorte massive-16 sigue abierta en PR #316 y sus PRs individuales, pero sus bases están obsoletas y el último run conocido del coordinador fue tests-only. El workflow diario usa solo `current_main_pr_tournament.candidate_queue`, que permanece vacío; no se duplican esas hipótesis.
+
+---
+
 ## 2026-12-01 — baseline actual de main; DIVIDE rechazado; readiness del torneo endurecida
 
 - **Main exacto vigente:** [run 46543929475](https://github.com/orbitalronin94/cobol2py/actions/runs/46543929475), SHA `d1a0d26a995a38f18d25dfc210abd1171d33a390`, **266/500 (53,2%)**. X-COBOL v2, MD5 `cbd974caed72b0836777dc2305928ed3` verificado, `skip=500`, `target=500`; 500 filas, 500 IDs, 500 source hashes y 500 fingerprints GnuCOBOL completos. Artefacto `pr-tournament-baseline-46543929475` descargado e inspeccionado.
