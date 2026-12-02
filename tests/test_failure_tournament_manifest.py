@@ -17,9 +17,9 @@ class FailureTournamentManifestTests(unittest.TestCase):
         self.assertEqual((experimental["score"], experimental["source_run"]), (258, 42266714599))
         self.assertEqual(experimental["kind"], "experimental_only_not_main")
         latest = MANIFEST["latest_main_remeasurement"]
-        self.assertEqual((latest["score"], latest["denominator"], latest["source_run"]), (266, 500, 46179199808))
-        self.assertEqual(latest["current_main_sha"], "f3bcea96c6eaee446453b0f463839e75ea412d72")
-        self.assertEqual(latest["percent"], 53.2)
+        self.assertEqual((latest["score"], latest["denominator"], latest["source_run"]), (267, 500, 46849819210))
+        self.assertEqual(latest["current_main_sha"], "d1a0d26a995a38f18d25dfc210abd1171d33a390")
+        self.assertEqual(latest["percent"], 53.4)
         self.assertTrue(latest["archive_md5_verified"])
         self.assertEqual(latest["reference_fingerprint_coverage"]["complete_cases"], 500)
 
@@ -65,12 +65,12 @@ class FailureTournamentManifestTests(unittest.TestCase):
         self.assertEqual(pending["run"], 46140063118)
         self.assertEqual(pending["status"], "completed")
         self.assertEqual(pending["score"], 267)
-        self.assertEqual(MANIFEST["latest_main_remeasurement"]["source_run"], 46179199808)
+        self.assertEqual(MANIFEST["latest_main_remeasurement"]["source_run"], 46849819210)
         self.assertTrue(MANIFEST["latest_main_verified_exact_sha"])
 
     def test_all_thirty_seed_refs_exist_but_are_not_ready(self):
         audit = MANIFEST["latest_30_seed_audit"]
-        self.assertEqual(audit["current_main_sha"], "f3bcea96c6eaee446453b0f463839e75ea412d72")
+        self.assertEqual(audit["current_main_sha"], "d1a0d26a995a38f18d25dfc210abd1171d33a390")
         self.assertEqual(audit["total_manifest_branches"], 30)
         self.assertEqual(audit["existing_branches"], 30)
         self.assertEqual(audit["distinct_branch_heads"], 30)
@@ -88,6 +88,8 @@ class FailureTournamentManifestTests(unittest.TestCase):
         self.assertIn("workflow_dispatch:", workflow)
         self.assertIn("candidate_shas", workflow)
         self.assertNotIn("gh pr merge", workflow)
+        self.assertIn("hypothesis_alignment", workflow)
+        self.assertIn("unverified_seeds", workflow)
         self.assertFalse(MANIFEST["latest_30_seed_tournament_started"])
 
     def test_inspect_winner_promotion_has_exact_evidence(self):
@@ -103,10 +105,11 @@ class FailureTournamentManifestTests(unittest.TestCase):
 
     def test_current_baseline_is_the_latest_exact_measurement_of_main(self):
         current = MANIFEST["current_baseline"]
-        self.assertEqual((current["score"], current["source_run"]), (266, 46179199808))
-        self.assertEqual(current["current_main_sha"], "f3bcea96c6eaee446453b0f463839e75ea412d72")
+        self.assertEqual((current["score"], current["source_run"]), (267, 46849819210))
+        self.assertEqual(current["current_main_sha"], "d1a0d26a995a38f18d25dfc210abd1171d33a390")
         self.assertEqual(current["reference_fingerprint_coverage"]["complete_cases"], 500)
-        self.assertEqual(current["status_flip_case_ids"], ["exec84-2-03eae98697"])
+        self.assertEqual(current["status_flip_case_ids"], ["rock-paper-scissors-ad6321acf1"])
+        self.assertEqual(current["oracle_drift_count"], 13)
 
     def test_pr408_ci_merge_did_not_change_translator(self):
         merged = MANIFEST["latest_duplicate_shard_suppression_merge"]
@@ -114,6 +117,39 @@ class FailureTournamentManifestTests(unittest.TestCase):
         self.assertTrue(merged["merged"])
         self.assertFalse(merged["translator_changed"])
         self.assertEqual(merged["merge_sha"], "5513b8d005dc4f24bc496f9690607b2e94d9dd6e")
+
+    def test_seed_hypotheses_match_audited_branch_content_and_duplicates_are_blocked(self):
+        alignment = MANIFEST["readiness"]["hypothesis_alignment"]
+        self.assertEqual(alignment["status"], "blocked")
+        self.assertEqual(alignment["verified_seeds"], list(range(1, 11)))
+        self.assertEqual(alignment["unverified_seeds"], list(range(11, 31)))
+        self.assertEqual(alignment["duplicate_seeds"], [5])
+        self.assertEqual(MANIFEST["candidates"][0]["id"], "evaluate-alphanumeric-padding")
+        self.assertEqual(MANIFEST["candidates"][1]["id"], "exit-paragraph")
+        self.assertEqual(MANIFEST["candidates"][2]["id"], "exit-section")
+        self.assertEqual(MANIFEST["candidates"][3]["id"], "inspect-converting")
+        self.assertEqual(MANIFEST["candidates"][4]["duplicate_of"], "experiment-massive-16/inspect-replacing-final")
+
+    def test_latest_divide_candidate_is_rejected_by_frozen_casewise_gate(self):
+        candidate = MANIFEST["latest_divide_candidate_evaluation"]
+        self.assertEqual(candidate["pr"], 415)
+        self.assertEqual(candidate["baseline_score"], 266)
+        self.assertEqual(candidate["candidate_score"], 265)
+        self.assertEqual(candidate["comparable_cases"], 500)
+        self.assertEqual(candidate["new_pass_case_ids"], [])
+        self.assertEqual(candidate["regressed_case_ids"], ["exec84-2-03eae98697"])
+        self.assertFalse(candidate["eligible"])
+        self.assertFalse(candidate["merged"])
+        self.assertEqual(candidate["pr_state"], "closed")
+
+    def test_latest_main_schedule_is_complete_baseline_only(self):
+        scheduled = MANIFEST["current_main_pr_tournament"]["latest_schedule_result"]
+        self.assertEqual(scheduled["run"], 46849819210)
+        self.assertEqual(scheduled["baseline_sha"], "d1a0d26a995a38f18d25dfc210abd1171d33a390")
+        self.assertEqual(scheduled["baseline_score"], 267)
+        self.assertEqual(scheduled["baseline_tested"], 500)
+        self.assertEqual(scheduled["candidate_count"], 0)
+        self.assertIsNone(scheduled["winner"])
 
 
 if __name__ == "__main__":
