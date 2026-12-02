@@ -4638,7 +4638,7 @@ class EnvironmentAndStandardErrorCandidateTests(unittest.TestCase):
         self.assertIn("__import__('sys').stderr", translated[0])
         output = StringIO()
         with redirect_stderr(output):
-            exec("\\n".join(translated or []), {})
+            exec("\n".join(translated or []), {})
         self.assertEqual(output.getvalue(), "diagnostic\n")
 
     def test_accept_from_environment_value_pads_alphanumeric_field(self):
@@ -4655,7 +4655,7 @@ class EnvironmentAndStandardErrorCandidateTests(unittest.TestCase):
         self.assertIsNotNone(translated)
         namespace = {"ws_value": "      "}
         with patch.dict("os.environ", {"COBOL_TEST_VALUE": "abc"}):
-            exec("\\n".join(translated or []), namespace)
+            exec("\n".join(translated or []), namespace)
         self.assertEqual(namespace["ws_value"], "abc   ")
 
 
@@ -4882,7 +4882,7 @@ MAIN.
         for other_value, expected in ((2, "Y"), (1, "N")):
             source = template.replace("VALUE 2.", f"VALUE {other_value}.")
             output, generated = self._run_program(source)
-            self.assertEqual(output, expected + "\\n", generated)
+            self.assertEqual(output, expected + "\n", generated)
 
     def test_when_not_relational_selection_negates_the_full_relation(self):
         source = """IDENTIFICATION DIVISION.
@@ -4903,7 +4903,7 @@ MAIN.
     GOBACK.
 """
         output, generated = self._run_program(source)
-        self.assertEqual(output, "Y\\n", generated)
+        self.assertEqual(output, "Y\n", generated)
 
     def test_when_not_thru_selection_negates_the_complete_range(self):
         template = """IDENTIFICATION DIVISION.
@@ -4926,4 +4926,4 @@ MAIN.
         for value, expected in ((4, "Y"), (2, "N")):
             source = template.replace("VALUE 4.", f"VALUE {value}.")
             output, generated = self._run_program(source)
-            self.assertEqual(output, expected + "\\n", generated)
+            self.assertEqual(output, expected + "\n", generated)
