@@ -17,7 +17,7 @@ class FailureTournamentManifestTests(unittest.TestCase):
         self.assertEqual((experimental["score"], experimental["source_run"]), (258, 42266714599))
         self.assertEqual(experimental["kind"], "experimental_only_not_main")
         latest = MANIFEST["latest_main_remeasurement"]
-        self.assertEqual((latest["score"], latest["denominator"], latest["source_run"]), (266, 500, 46543929475))
+        self.assertEqual((latest["score"], latest["denominator"], latest["source_run"]), (267, 500, 46849819210))
         self.assertEqual(latest["current_main_sha"], "d1a0d26a995a38f18d25dfc210abd1171d33a390")
         self.assertEqual(latest["percent"], 53.2)
         self.assertTrue(latest["archive_md5_verified"])
@@ -65,7 +65,7 @@ class FailureTournamentManifestTests(unittest.TestCase):
         self.assertEqual(pending["run"], 46140063118)
         self.assertEqual(pending["status"], "completed")
         self.assertEqual(pending["score"], 267)
-        self.assertEqual(MANIFEST["latest_main_remeasurement"]["source_run"], 46543929475)
+        self.assertEqual(MANIFEST["latest_main_remeasurement"]["source_run"], 46849819210)
         self.assertTrue(MANIFEST["latest_main_verified_exact_sha"])
 
     def test_all_thirty_seed_refs_exist_but_are_not_ready(self):
@@ -105,10 +105,10 @@ class FailureTournamentManifestTests(unittest.TestCase):
 
     def test_current_baseline_is_the_latest_exact_measurement_of_main(self):
         current = MANIFEST["current_baseline"]
-        self.assertEqual((current["score"], current["source_run"]), (266, 46543929475))
+        self.assertEqual((current["score"], current["source_run"]), (267, 46849819210))
         self.assertEqual(current["current_main_sha"], "d1a0d26a995a38f18d25dfc210abd1171d33a390")
         self.assertEqual(current["reference_fingerprint_coverage"]["complete_cases"], 500)
-        self.assertEqual(current["status_flip_case_ids"], [])
+        self.assertEqual(current["status_flip_case_ids"], ["rock-paper-scissors-ad6321acf1"])
         self.assertEqual(current["oracle_drift_count"], 13)
 
     def test_pr408_ci_merge_did_not_change_translator(self):
@@ -144,9 +144,9 @@ class FailureTournamentManifestTests(unittest.TestCase):
 
     def test_latest_main_schedule_is_complete_baseline_only(self):
         scheduled = MANIFEST["current_main_pr_tournament"]["latest_schedule_result"]
-        self.assertEqual(scheduled["run"], 46543929475)
+        self.assertEqual(scheduled["run"], 46849819210)
         self.assertEqual(scheduled["baseline_sha"], "d1a0d26a995a38f18d25dfc210abd1171d33a390")
-        self.assertEqual(scheduled["baseline_score"], 266)
+        self.assertEqual(scheduled["baseline_score"], 267)
         self.assertEqual(scheduled["baseline_tested"], 500)
         self.assertEqual(scheduled["candidate_count"], 0)
         self.assertIsNone(scheduled["winner"])
