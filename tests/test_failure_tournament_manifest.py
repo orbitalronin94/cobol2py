@@ -19,7 +19,7 @@ class FailureTournamentManifestTests(unittest.TestCase):
         latest = MANIFEST["latest_main_remeasurement"]
         self.assertEqual((latest["score"], latest["denominator"], latest["source_run"]), (267, 500, 46849819210))
         self.assertEqual(latest["current_main_sha"], "d1a0d26a995a38f18d25dfc210abd1171d33a390")
-        self.assertEqual(latest["percent"], 53.2)
+        self.assertEqual(latest["percent"], 53.4)
         self.assertTrue(latest["archive_md5_verified"])
         self.assertEqual(latest["reference_fingerprint_coverage"]["complete_cases"], 500)
 
