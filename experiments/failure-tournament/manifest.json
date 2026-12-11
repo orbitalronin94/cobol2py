@@ -332,7 +332,9 @@
       "Auditoría de contenido de seeds 1-10: los rótulos originales 1-9 no describían sus cambios reales. Se corrigieron IDs/hipótesis en el manifiesto. Seed 5 es INSPECT REPLACING ALL, duplicado de C012 de la cohorte massive-16, y queda excluido. Seeds 11-15 carecen de cambios de traductor/tests; 16-30 mezclan cambios funcionales con workflows/benchmarks/docs y aún no tienen auditoría de contenido completa.",
       "El workflow failure-directed-30-seed-tournament.yml sigue siendo manual y ahora exige además hypothesis_alignment.status == ready, 30 semillas verificadas, ninguna sin auditar y ningún duplicado. El workflow congela baseline y exige ramas ahead-only, suite completa y holdout 500/500; no se ha despachado.",
       "La cohorte massive-16 PR #316 continúa abierta, pero su último run conocido (41703859577, 2026-11-03) fue solo tests; su manifiesto conserva resultados históricos de 500 casos sin comparación emparejada. No se repite la cohorte ni se duplica su familia INSPECT REPLACING.",
-      "Siguiente hipótesis: instrumentar el fallo de ejecución de nc203a y nc172a (stdout vacío, returncode 1) para capturar la excepción real del Python generado; no volver a ampliar la gramática DIVIDE hasta tener un reproducer local que iguale GnuCOBOL."
+      "Siguiente hipótesis: instrumentar el fallo de ejecución de nc203a y nc172a (stdout vacío, returncode 1) para capturar la excepción real del Python generado; no volver a ampliar la gramática DIVIDE hasta tener un reproducer local que iguale GnuCOBOL.",
+      "Actualización 2026-12-11: baseline completo de main en run 48714695589, SHA 701f45a706e3eadefb903b5332d40acc56f00cb4, 266/500 (53,2%). Artefacto pr-tournament-baseline-48714695589, SHA-256 bdaf56e1d94e954ae92cf9f4406940726ed5b41f9bfbfe8fc680959736df0426; X-COBOL v2 MD5 cbd974caed72b0836777dc2305928ed3, skip=500, target=500, 500/500 resultados.",
+      "Auditoría nueva contra main 701f45a (2026-12-11): las 30 ramas nombradas en el manifiesto existen y las 30 comparaciones Git dan status=diverged, cero ahead-only. Seeds 1-10 modifican cobol2py.py, tests/test_cobol2py.py y web/index.html, pero están atrasadas entre 27 y 223 commits. Seeds 11-15 solo cambian workflows/README/docs y no tienen cambio del traductor ni tests. Seeds 16-30 mezclan cambios del traductor/tests con workflows, benchmarks o documentación, por lo que incumplen el aislamiento exigido por el workflow. Seed 5 sigue duplicando INSPECT REPLACING ALL de massive-16. No se han ejecutado candidatos."
     ],
     "audit_date": "2026-12-07",
     "audit_main_sha": "701f45a706e3eadefb903b5332d40acc56f00cb4",
@@ -1033,57 +1035,22 @@
     }
   },
   "current_baseline": {
-    "kind": "latest_current_main_measurement",
-    "source_run": 47691610455,
+    "source_run": 48714695589,
     "source_sha": "701f45a706e3eadefb903b5332d40acc56f00cb4",
-    "score": 265,
+    "score": 266,
     "denominator": 500,
-    "percent": 53,
+    "percent": 53.2,
     "corpus": "X-COBOL v2",
     "archive_md5": "cbd974caed72b0836777dc2305928ed3",
+    "archive_md5_verified": true,
     "skip": 500,
     "target": 500,
-    "comparison": "exact stdout bytes and process return code against GnuCOBOL by fixed case ID",
-    "complete": true,
-    "artifact_id": 16006476254,
-    "artifact_name": "pr-tournament-baseline-47691610455",
-    "unique_case_ids": 500,
-    "unique_source_hashes": 500,
-    "reference_fingerprint_coverage": {
-      "complete_cases": 500,
-      "missing_cases": 0,
-      "missing_case_ids": []
-    },
-    "previous_same_sha_run": 47412673472,
-    "previous_same_sha_score": 267,
-    "source_hash_mismatches": 0,
-    "oracle_drift_count": 13,
-    "oracle_drift_case_ids": [
-      "progcob17-6100f77c6a",
-      "progcobtempodecasaestruturado-930b4ab770",
-      "randombingo-e50339cc12",
-      "pgm-f2e440bd10",
-      "pullydis-9e45af6c84",
-      "intrdate-0517c3d81c",
-      "cob-simpleinventory-6af451140a",
-      "randomnumbers-d8fc7ee85b",
-      "rock-paper-scissors-ad6321acf1",
-      "rolldice-08e3de1a0e",
-      "collatz-6e335e6eda",
-      "progcob03-dd6c82c5dc",
-      "date1-f31ce2734d"
-    ],
-    "status_flip_case_ids": [
-      "exec84-2-03eae98697",
-      "rock-paper-scissors-ad6321acf1"
-    ],
-    "candidate_count": 0,
-    "archive_md5_verified": true,
-    "sample_complete": true,
     "tested": 500,
-    "passed": 265,
-    "failed": 235,
-    "current_main_sha": "701f45a706e3eadefb903b5332d40acc56f00cb4"
+    "comparison": "exact stdout bytes and process return code against GnuCOBOL",
+    "sample_complete": true,
+    "artifact_name": "pr-tournament-baseline-48714695589",
+    "artifact_sha256": "bdaf56e1d94e954ae92cf9f4406940726ed5b41f9bfbfe8fc680959736df0426",
+    "verified_at": "2026-12-11"
   },
   "additional_candidate_evaluations": {
     "inspect_characters": {
@@ -2164,12 +2131,225 @@
       }
     ],
     "latest_comparison": {
-      "current_main_sha": "701f45a706e3eadefb903b5332d40acc56f00cb4",
-      "distinct_branch_heads": 30,
-      "existing_branches": 30,
-      "all_30_diverged": true,
+      "compared_against_main": "701f45a706e3eadefb903b5332d40acc56f00cb4",
+      "audit_date": "2026-12-11",
+      "manifest_branches_found": 30,
+      "manifest_branches_missing": 0,
+      "diverged": 30,
       "ahead_only": 0,
-      "behind_only": 0
+      "status": "blocked",
+      "branch_comparisons": [
+        {
+          "seed": 1,
+          "ahead": 4,
+          "behind": 223,
+          "status": "diverged",
+          "changed_paths": "translator+tests+web"
+        },
+        {
+          "seed": 2,
+          "ahead": 3,
+          "behind": 219,
+          "status": "diverged",
+          "changed_paths": "translator+tests+web"
+        },
+        {
+          "seed": 3,
+          "ahead": 3,
+          "behind": 219,
+          "status": "diverged",
+          "changed_paths": "translator+tests+web"
+        },
+        {
+          "seed": 4,
+          "ahead": 3,
+          "behind": 219,
+          "status": "diverged",
+          "changed_paths": "translator+tests+web"
+        },
+        {
+          "seed": 5,
+          "ahead": 3,
+          "behind": 223,
+          "status": "diverged",
+          "changed_paths": "translator+tests+web"
+        },
+        {
+          "seed": 6,
+          "ahead": 5,
+          "behind": 219,
+          "status": "diverged",
+          "changed_paths": "translator+tests+web"
+        },
+        {
+          "seed": 7,
+          "ahead": 3,
+          "behind": 219,
+          "status": "diverged",
+          "changed_paths": "translator+tests+web"
+        },
+        {
+          "seed": 8,
+          "ahead": 4,
+          "behind": 223,
+          "status": "diverged",
+          "changed_paths": "translator+tests+web"
+        },
+        {
+          "seed": 9,
+          "ahead": 4,
+          "behind": 219,
+          "status": "diverged",
+          "changed_paths": "translator+tests+web"
+        },
+        {
+          "seed": 10,
+          "ahead": 3,
+          "behind": 27,
+          "status": "diverged",
+          "changed_paths": "translator+tests+web"
+        },
+        {
+          "seed": 11,
+          "ahead": 3,
+          "behind": 700,
+          "status": "diverged",
+          "changed_paths": "workflow+readme+docs"
+        },
+        {
+          "seed": 12,
+          "ahead": 2,
+          "behind": 612,
+          "status": "diverged",
+          "changed_paths": "workflow+docs"
+        },
+        {
+          "seed": 13,
+          "ahead": 2,
+          "behind": 608,
+          "status": "diverged",
+          "changed_paths": "workflow+docs"
+        },
+        {
+          "seed": 14,
+          "ahead": 2,
+          "behind": 607,
+          "status": "diverged",
+          "changed_paths": "workflow+docs"
+        },
+        {
+          "seed": 15,
+          "ahead": 2,
+          "behind": 605,
+          "status": "diverged",
+          "changed_paths": "workflow+docs"
+        },
+        {
+          "seed": 16,
+          "ahead": 394,
+          "behind": 603,
+          "status": "diverged",
+          "changed_paths": "translator+tests+workflow+benchmark+docs"
+        },
+        {
+          "seed": 17,
+          "ahead": 66,
+          "behind": 553,
+          "status": "diverged",
+          "changed_paths": "translator+tests+workflow"
+        },
+        {
+          "seed": 18,
+          "ahead": 58,
+          "behind": 553,
+          "status": "diverged",
+          "changed_paths": "translator+tests+workflow"
+        },
+        {
+          "seed": 19,
+          "ahead": 6,
+          "behind": 365,
+          "status": "diverged",
+          "changed_paths": "translator+tests+workflow"
+        },
+        {
+          "seed": 20,
+          "ahead": 15,
+          "behind": 340,
+          "status": "diverged",
+          "changed_paths": "translator+tests+workflow+benchmark+docs"
+        },
+        {
+          "seed": 21,
+          "ahead": 8,
+          "behind": 340,
+          "status": "diverged",
+          "changed_paths": "translator+tests+workflow"
+        },
+        {
+          "seed": 22,
+          "ahead": 37,
+          "behind": 340,
+          "status": "diverged",
+          "changed_paths": "translator+tests+workflow+benchmark+docs"
+        },
+        {
+          "seed": 23,
+          "ahead": 25,
+          "behind": 272,
+          "status": "diverged",
+          "changed_paths": "translator+tests+benchmark"
+        },
+        {
+          "seed": 24,
+          "ahead": 24,
+          "behind": 269,
+          "status": "diverged",
+          "changed_paths": "translator+tests+workflow+benchmark"
+        },
+        {
+          "seed": 25,
+          "ahead": 24,
+          "behind": 269,
+          "status": "diverged",
+          "changed_paths": "translator+tests+workflow+benchmark"
+        },
+        {
+          "seed": 26,
+          "ahead": 25,
+          "behind": 269,
+          "status": "diverged",
+          "changed_paths": "translator+tests+workflow+benchmark"
+        },
+        {
+          "seed": 27,
+          "ahead": 20,
+          "behind": 269,
+          "status": "diverged",
+          "changed_paths": "translator+tests+workflow+benchmark"
+        },
+        {
+          "seed": 28,
+          "ahead": 19,
+          "behind": 269,
+          "status": "diverged",
+          "changed_paths": "translator+tests+workflow+benchmark"
+        },
+        {
+          "seed": 29,
+          "ahead": 20,
+          "behind": 269,
+          "status": "diverged",
+          "changed_paths": "translator+tests+workflow+benchmark"
+        },
+        {
+          "seed": 30,
+          "ahead": 30,
+          "behind": 263,
+          "status": "diverged",
+          "changed_paths": "translator+tests+benchmark"
+        }
+      ]
     },
     "audit_date": "2026-12-07",
     "audit_main_sha": "701f45a706e3eadefb903b5332d40acc56f00cb4"
