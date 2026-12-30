@@ -70,7 +70,7 @@ class FailureTournamentManifestTests(unittest.TestCase):
 
     def test_all_thirty_seed_refs_exist_but_are_not_ready(self):
         audit = MANIFEST["latest_30_seed_audit"]
-        self.assertEqual(audit["current_main_sha"], "d1a0d26a995a38f18d25dfc210abd1171d33a390")
+        self.assertEqual(audit["current_main_sha"], "701f45a706e3eadefb903b5332d40acc56f00cb4")
         self.assertEqual(audit["total_manifest_branches"], 30)
         self.assertEqual(audit["existing_branches"], 30)
         self.assertEqual(audit["distinct_branch_heads"], 30)
@@ -106,7 +106,7 @@ class FailureTournamentManifestTests(unittest.TestCase):
     def test_current_baseline_is_the_latest_exact_measurement_of_main(self):
         current = MANIFEST["current_baseline"]
         self.assertEqual((current["score"], current["source_run"]), (267, 52591584440))
-        self.assertEqual(current["current_main_sha"], "d1a0d26a995a38f18d25dfc210abd1171d33a390")
+        self.assertEqual(current["current_main_sha"], "701f45a706e3eadefb903b5332d40acc56f00cb4")
         self.assertEqual(current["reference_fingerprint_coverage"]["complete_cases"], 500)
         self.assertEqual(current["status_flip_case_ids"], ["exec84-2-03eae98697", "rock-paper-scissors-ad6321acf1"])
         self.assertEqual(current["oracle_drift_count"], 12)
